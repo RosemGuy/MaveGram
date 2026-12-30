@@ -16,7 +16,7 @@
 - (NSString *)fullName {
     NSString *f = self.firstName ?: @"", *l = self.lastName ?: @"";
     NSString *n = l.length ? [NSString stringWithFormat:@"%@ %@", f, l] : f;
-    if (!n.length) n = self.username.length ? self.username : @"Удалённый аккаунт";
+    if (!n.length) n = self.username.length ? self.username : MGL(@"Удалённый аккаунт");
     return n;
 }
 
@@ -38,22 +38,24 @@
 }
 
 - (NSString *)statusText {
-    if (self.isBot) return @"бот";
+    if (self.isBot) return MGL(@"бот");
     NSString *t = self.statusType;
     int now = (int)[[NSDate date] timeIntervalSince1970];
-    if ([t isEqualToString:@"userStatusOnline"] && self.onlineExpires > now) return @"в сети";
+    if ([t isEqualToString:@"userStatusOnline"] && self.onlineExpires > now) return MGL(@"в сети");
     if ([t isEqualToString:@"userStatusOnline"] || [t isEqualToString:@"userStatusOffline"]) {
         int w = [t isEqualToString:@"userStatusOffline"] ? self.wasOnline : self.onlineExpires;
-        if (w <= 0) return @"был(а) недавно";
-        if (now - w < 60) return @"был(а) только что";
-        if (now - w < 3600) return [NSString stringWithFormat:@"был(а) %d мин. назад", (now - w) / 60];
-        if (MGSameDay(w, now)) return [NSString stringWithFormat:@"был(а) в %@", MGFormatTime(w)];
-        return [NSString stringWithFormat:@"был(а) %@ в %@", [MGFormatDay(w) lowercaseString], MGFormatTime(w)];
+        if (w <= 0) return MGL(@"был(а) недавно");
+        if (now - w < 60) return MGL(@"был(а) только что");
+        if (now - w < 3600) return [NSString stringWithFormat:MGL(@"был(а) %d мин. назад"), (now - w) / 60];
+        if (MGSameDay(w, now)) return [NSString stringWithFormat:MGL(@"был(а) в %@"), MGFormatTime(w)];
+        NSString *day = MGFormatDay(w);
+        if ([day isEqualToString:MGL(@"Вчера")]) day = [day lowercaseString];   // название месяца не трогаем: «December 3»
+        return [NSString stringWithFormat:MGL(@"был(а) %@ в %@"), day, MGFormatTime(w)];
     }
-    if ([t isEqualToString:@"userStatusRecently"]) return @"был(а) недавно";
-    if ([t isEqualToString:@"userStatusLastWeek"]) return @"был(а) на этой неделе";
-    if ([t isEqualToString:@"userStatusLastMonth"]) return @"был(а) в этом месяце";
-    return @"был(а) давно";
+    if ([t isEqualToString:@"userStatusRecently"]) return MGL(@"был(а) недавно");
+    if ([t isEqualToString:@"userStatusLastWeek"]) return MGL(@"был(а) на этой неделе");
+    if ([t isEqualToString:@"userStatusLastMonth"]) return MGL(@"был(а) в этом месяце");
+    return MGL(@"был(а) давно");
 }
 
 @end
@@ -77,7 +79,7 @@ NSString *MGSenderName(NSDictionary *sender) {
 
 static NSString *MGUserName(long long uid) {
     MGUser *u = [[MGStore shared] userWithId:uid];
-    return u ? u.fullName : @"пользователь";
+    return u ? u.fullName : MGL(@"пользователь");
 }
 
 static NSString *MGTextOf(NSDictionary *formatted) {
@@ -104,40 +106,40 @@ NSDictionary *MGStickerImageFile(NSDictionary *st) {
 NSString *MGContentSummary(NSDictionary *c) {
     NSString *t = MGType(c);
     if ([t isEqualToString:@"messageText"]) return MGTextOf(MGDict(c, @"text"));
-    if ([t isEqualToString:@"messagePhoto"]) return MGWithCaption(@"🖼 Фото", c);
-    if ([t isEqualToString:@"messageVideo"]) return MGWithCaption(@"📹 Видео", c);
+    if ([t isEqualToString:@"messagePhoto"]) return MGWithCaption(MGL(@"🖼 Фото"), c);
+    if ([t isEqualToString:@"messageVideo"]) return MGWithCaption(MGL(@"📹 Видео"), c);
     if ([t isEqualToString:@"messageAnimation"]) return MGWithCaption(@"GIF", c);
-    if ([t isEqualToString:@"messageVoiceNote"]) return @"🎤 Голосовое сообщение";
-    if ([t isEqualToString:@"messageVideoNote"]) return @"⏺ Видеосообщение";
+    if ([t isEqualToString:@"messageVoiceNote"]) return MGL(@"🎤 Голосовое сообщение");
+    if ([t isEqualToString:@"messageVideoNote"]) return MGL(@"⏺ Видеосообщение");
     if ([t isEqualToString:@"messageAudio"]) {
         NSDictionary *a = MGDict(c, @"audio");
         NSString *title = MGStr(a, @"title");
-        return [NSString stringWithFormat:@"🎵 %@", title.length ? title : (MGStr(a, @"file_name") ?: @"Аудио")];
+        return [NSString stringWithFormat:@"🎵 %@", title.length ? title : (MGStr(a, @"file_name") ?: MGL(@"Аудио"))];
     }
     if ([t isEqualToString:@"messageDocument"]) {
         NSString *name = MGStr(MGDict(c, @"document"), @"file_name");
-        return MGWithCaption([NSString stringWithFormat:@"📎 %@", name.length ? name : @"Файл"], c);
+        return MGWithCaption([NSString stringWithFormat:@"📎 %@", name.length ? name : MGL(@"Файл")], c);
     }
     if ([t isEqualToString:@"messageSticker"]) {
         NSString *e = MGStr(MGDict(c, @"sticker"), @"emoji");
-        return [NSString stringWithFormat:@"%@ Стикер", e.length ? e : @""];
+        return [NSString stringWithFormat:MGL(@"%@ Стикер"), e.length ? e : @""];
     }
     if ([t isEqualToString:@"messageAnimatedEmoji"]) return MGStr(c, @"emoji") ?: @"";
-    if ([t isEqualToString:@"messageContact"]) return @"👤 Контакт";
-    if ([t isEqualToString:@"messageLocation"] || [t isEqualToString:@"messageVenue"]) return @"📍 Геопозиция";
+    if ([t isEqualToString:@"messageContact"]) return MGL(@"👤 Контакт");
+    if ([t isEqualToString:@"messageLocation"] || [t isEqualToString:@"messageVenue"]) return MGL(@"📍 Геопозиция");
     if ([t isEqualToString:@"messagePoll"]) return [NSString stringWithFormat:@"📊 %@", MGTextOf(MGDict(MGDict(c, @"poll"), @"question"))];
-    if ([t isEqualToString:@"messageCall"]) return MGBool(c, @"is_video") ? @"📹 Видеозвонок" : @"📞 Звонок";
+    if ([t isEqualToString:@"messageCall"]) return MGBool(c, @"is_video") ? MGL(@"📹 Видеозвонок") : MGL(@"📞 Звонок");
     if ([t isEqualToString:@"messageDice"]) return MGStr(c, @"emoji") ?: @"🎲";
-    if ([t isEqualToString:@"messageGame"]) return @"🎮 Игра";
-    if ([t isEqualToString:@"messagePinMessage"]) return @"📌 закрепил(а) сообщение";
-    if ([t isEqualToString:@"messageChatAddMembers"]) return @"добавил(а) участников";
-    if ([t isEqualToString:@"messageChatJoinByLink"]) return @"вступил(а) в группу";
-    if ([t isEqualToString:@"messageChatDeleteMember"]) return @"покинул(а) группу";
-    if ([t isEqualToString:@"messageChatChangeTitle"]) return @"изменил(а) название группы";
-    if ([t isEqualToString:@"messageChatChangePhoto"]) return @"изменил(а) фото группы";
-    if ([t isEqualToString:@"messageContactRegistered"]) return @"теперь в Telegram";
-    if ([t isEqualToString:@"messageUnsupported"]) return @"Сообщение не поддерживается";
-    return @"Сообщение";
+    if ([t isEqualToString:@"messageGame"]) return MGL(@"🎮 Игра");
+    if ([t isEqualToString:@"messagePinMessage"]) return MGL(@"📌 закрепил(а) сообщение");
+    if ([t isEqualToString:@"messageChatAddMembers"]) return MGL(@"добавил(а) участников");
+    if ([t isEqualToString:@"messageChatJoinByLink"]) return MGL(@"вступил(а) в группу");
+    if ([t isEqualToString:@"messageChatDeleteMember"]) return MGL(@"покинул(а) группу");
+    if ([t isEqualToString:@"messageChatChangeTitle"]) return MGL(@"изменил(а) название группы");
+    if ([t isEqualToString:@"messageChatChangePhoto"]) return MGL(@"изменил(а) фото группы");
+    if ([t isEqualToString:@"messageContactRegistered"]) return MGL(@"теперь в Telegram");
+    if ([t isEqualToString:@"messageUnsupported"]) return MGL(@"Сообщение не поддерживается");
+    return MGL(@"Сообщение");
 }
 
 NSAttributedString *MGAttributedFormattedText(NSDictionary *ft, NSFont *font, NSColor *color) {
@@ -287,7 +289,7 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
     if (self.forwardFrom) {
         NSDictionary *fa = @{NSFontAttributeName: [NSFont boldSystemFontOfSize:11], MGTextRoleAttribute: @"accent"};
         [body appendAttributedString:[[NSAttributedString alloc]
-            initWithString:[NSString stringWithFormat:@"Переслано от %@\n", self.forwardFrom] attributes:fa]];
+            initWithString:[NSString stringWithFormat:MGL(@"Переслано от %@\n"), self.forwardFrom] attributes:fa]];
     }
 
     // Строка-вложение: серая, кликабельная (ссылка mgfile:<id> обрабатывается в контроллере)
@@ -322,7 +324,7 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
         NSDictionary *v = MGDict(c, isVideo ? @"video" : @"animation");
         [self setThumbnail:MGDict(v, @"thumbnail") width:MGInt(v, @"width") height:MGInt(v, @"height")];
         self.mediaIsVideo = YES;
-        NSString *label = [NSString stringWithFormat:@"%@ %@ · %@", isVideo ? @"▶︎ Видео" : @"GIF",
+        NSString *label = [NSString stringWithFormat:@"%@ %@ · %@", isVideo ? MGL(@"▶︎ Видео") : @"GIF",
                            MGFormatDuration(MGInt(v, @"duration")), MGFormatBytes(MGLong(MGDict(v, isVideo ? @"video" : @"animation"), @"size"))];
         attachLine(label, MGDict(v, isVideo ? @"video" : @"animation"), MGStr(v, @"file_name"));
         caption();
@@ -330,12 +332,12 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
         NSDictionary *d = MGDict(c, @"document");
         NSDictionary *f = MGDict(d, @"document");
         NSString *name = MGStr(d, @"file_name");
-        attachLine([NSString stringWithFormat:@"📎 %@ (%@)", name.length ? name : @"Файл", MGFormatBytes(MGLong(f, @"size"))], f, name);
+        attachLine([NSString stringWithFormat:@"📎 %@ (%@)", name.length ? name : MGL(@"Файл"), MGFormatBytes(MGLong(f, @"size"))], f, name);
         caption();
     } else if ([t isEqualToString:@"messageAudio"]) {
         NSDictionary *a = MGDict(c, @"audio");
         NSString *title = MGStr(a, @"title"), *perf = MGStr(a, @"performer");
-        NSString *label = title.length ? (perf.length ? [NSString stringWithFormat:@"%@ — %@", perf, title] : title) : (MGStr(a, @"file_name") ?: @"Аудио");
+        NSString *label = title.length ? (perf.length ? [NSString stringWithFormat:@"%@ — %@", perf, title] : title) : (MGStr(a, @"file_name") ?: MGL(@"Аудио"));
         self.audioFile = MGDict(a, @"audio");
         self.audioDuration = MGInt(a, @"duration");
         self.audioTitle = label;
@@ -356,7 +358,7 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
         [self setThumbnail:MGDict(v, @"thumbnail") width:MGInt(v, @"length") height:MGInt(v, @"length")];
         self.mediaIsVideo = YES;
         self.mediaIsRound = YES;
-        attachLine([NSString stringWithFormat:@"⏺ Видеосообщение (%@)", MGFormatDuration(MGInt(v, @"duration"))],
+        attachLine([NSString stringWithFormat:MGL(@"⏺ Видеосообщение (%@)"), MGFormatDuration(MGInt(v, @"duration"))],
                    MGDict(v, @"video"), @"video_note.mp4");
     } else if ([t isEqualToString:@"messageSticker"] && MGStickerImageFile(MGDict(c, @"sticker"))) {
         NSDictionary *st = MGDict(c, @"sticker");
@@ -381,7 +383,7 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
         NSURL *u = [NSURL URLWithString:[NSString stringWithFormat:@"http://maps.apple.com/?ll=%f,%f", lat, lon]];
         if (u) [a setObject:u forKey:NSLinkAttributeName];
         [body appendAttributedString:[[NSAttributedString alloc] initWithString:
-            [NSString stringWithFormat:@"📍 Геопозиция %.5f, %.5f", lat, lon] attributes:a]];
+            [NSString stringWithFormat:MGL(@"📍 Геопозиция %.5f, %.5f"), lat, lon] attributes:a]];
     } else if ([t isEqualToString:@"messagePoll"]) {
         NSDictionary *p = MGDict(c, @"poll");
         NSMutableString *s = [NSMutableString stringWithFormat:@"📊 %@", MGTextOf(MGDict(p, @"question"))];
@@ -398,21 +400,21 @@ static NSDictionary *MGPickPhotoSize(NSArray *sizes, int wantPixels) {
         NSString *actor = self.senderIsChat ? [[MGStore shared] chatWithId:self.senderId].title : MGUserName(self.senderId);
         NSString *s;
         if ([t isEqualToString:@"messageChatChangeTitle"])
-            s = [NSString stringWithFormat:@"%@ изменил(а) название на «%@»", actor, MGStr(c, @"title") ?: @""];
+            s = [NSString stringWithFormat:MGL(@"%@ изменил(а) название на «%@»"), actor, MGStr(c, @"title") ?: @""];
         else if ([t isEqualToString:@"messageBasicGroupChatCreate"] || [t isEqualToString:@"messageSupergroupChatCreate"])
-            s = [NSString stringWithFormat:@"%@ создал(а) группу «%@»", actor, MGStr(c, @"title") ?: @""];
+            s = [NSString stringWithFormat:MGL(@"%@ создал(а) группу «%@»"), actor, MGStr(c, @"title") ?: @""];
         else if ([t isEqualToString:@"messageChatDeleteMember"] && MGLong(c, @"user_id") != self.senderId)
-            s = [NSString stringWithFormat:@"%@ удалил(а) %@", actor, MGUserName(MGLong(c, @"user_id"))];
+            s = [NSString stringWithFormat:MGL(@"%@ удалил(а) %@"), actor, MGUserName(MGLong(c, @"user_id"))];
         else if ([t isEqualToString:@"messageChatAddMembers"]) {
             NSMutableArray *names = [NSMutableArray array];
             for (NSNumber *uid in MGArray(c, @"member_user_ids")) [names addObject:MGUserName([uid longLongValue])];
             if (names.count == 1 && [[MGArray(c, @"member_user_ids") objectAtIndex:0] longLongValue] == self.senderId)
-                s = [NSString stringWithFormat:@"%@ вступил(а) в группу", actor];
+                s = [NSString stringWithFormat:MGL(@"%@ вступил(а) в группу"), actor];
             else
-                s = [NSString stringWithFormat:@"%@ добавил(а) %@", actor, [names componentsJoinedByString:@", "]];
+                s = [NSString stringWithFormat:MGL(@"%@ добавил(а) %@"), actor, [names componentsJoinedByString:@", "]];
         }
         else if ([t isEqualToString:@"messageCustomServiceAction"]) s = MGStr(c, @"text") ?: @"";
-        else if ([t isEqualToString:@"messageScreenshotTaken"]) s = [NSString stringWithFormat:@"%@ сделал(а) снимок экрана", actor];
+        else if ([t isEqualToString:@"messageScreenshotTaken"]) s = [NSString stringWithFormat:MGL(@"%@ сделал(а) снимок экрана"), actor];
         else s = [NSString stringWithFormat:@"%@ %@", actor, MGContentSummary(c)];
         [body appendAttributedString:[[NSAttributedString alloc] initWithString:s
             attributes:@{NSFontAttributeName: [NSFont boldSystemFontOfSize:11], MGTextRoleAttribute: @"dim"}]];

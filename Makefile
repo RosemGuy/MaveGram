@@ -44,6 +44,7 @@ app: $(APP)/Contents/MacOS/$(APP_NAME)
 	cp Resources/Info.plist $(APP)/Contents/Info.plist
 	cp Resources/AppIcon.icns $(APP)/Contents/Resources/AppIcon.icns
 	cp Resources/LoginLogo.png Resources/LoginLogo@2x.png $(APP)/Contents/Resources/
+	cp -R Resources/en.lproj Resources/ru.lproj $(APP)/Contents/Resources/
 	printf 'APPL????' > $(APP)/Contents/PkgInfo
 	@if [ -f "$(TDJSON)" ]; then \
 		cp "$(TDJSON)" $(APP)/Contents/Frameworks/libtdjson.dylib; \

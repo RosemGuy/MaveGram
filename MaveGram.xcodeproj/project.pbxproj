@@ -22,6 +22,8 @@
 
 /* Begin PBXBuildFile section */
 		00BF9FAB037C43D0C660CFDD /* MGVideoNote.m in Sources */ = {isa = PBXBuildFile; fileRef = B080805DB85BA83351C6CF28 /* MGVideoNote.m */; };
+		12BB2F3FD31F72F66265C85B /* ru.lproj in Resources */ = {isa = PBXBuildFile; fileRef = F053EAB1E615955F41092A90 /* ru.lproj */; };
+		4021327C6A1ED33F8F8D1324 /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = F3C3AED66B9CAE6D0760DA45 /* en.lproj */; };
 		4A6C1E74BB125826C2728C23 /* LoginLogo.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FC91A19811AD77DCA944748 /* LoginLogo.png */; };
 		5BF67695F97FAA7348AF516D /* MGModels.m in Sources */ = {isa = PBXBuildFile; fileRef = 491CA106214A83EFAFAABC51 /* MGModels.m */; };
 		5D376031809387064C74E080 /* MGStore.m in Sources */ = {isa = PBXBuildFile; fileRef = C81390734ADE7AA9E44E3E1C /* MGStore.m */; };
@@ -98,6 +100,8 @@
 		DC4DC5B584C866C3CF680FE5 /* MGAuthWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGAuthWindowController.m; sourceTree = "<group>"; };
 		DE394B9C3E41D643DCA0572E /* MGProfile.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGProfile.m; sourceTree = "<group>"; };
 		E1128EAA85DF00322C4E49D6 /* MGPicker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGPicker.m; sourceTree = "<group>"; };
+		F053EAB1E615955F41092A90 /* ru.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ru.lproj; sourceTree = "<group>"; };
+		F3C3AED66B9CAE6D0760DA45 /* en.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = en.lproj; sourceTree = "<group>"; };
 		FB975DA1E259D71DCF057543 /* MGCells.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGCells.m; sourceTree = "<group>"; };
 		FE5D96339F94C0D1C6E95EEB /* MGCells.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGCells.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -195,6 +199,8 @@
 				64CD461C860842CCBC02108B /* AppIcon.icns */,
 				1FC91A19811AD77DCA944748 /* LoginLogo.png */,
 				16F8776F468C33887B59902C /* LoginLogo@2x.png */,
+				F3C3AED66B9CAE6D0760DA45 /* en.lproj */,
+				F053EAB1E615955F41092A90 /* ru.lproj */,
 			);
 			path = Resources; sourceTree = "<group>";
 		};
@@ -265,6 +271,8 @@
 				D28DD456AD806A4E4BD919AF /* AppIcon.icns in Resources */,
 				4A6C1E74BB125826C2728C23 /* LoginLogo.png in Resources */,
 				C818F0BC5F51F7EDE3D2CFD7 /* LoginLogo@2x.png in Resources */,
+				4021327C6A1ED33F8F8D1324 /* en.lproj in Resources */,
+				12BB2F3FD31F72F66265C85B /* ru.lproj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

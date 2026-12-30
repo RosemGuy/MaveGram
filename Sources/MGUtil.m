@@ -62,7 +62,7 @@ static NSDateFormatter *MGFormatter(NSString *fmt) {
     NSDateFormatter *f = [cache objectForKey:fmt];
     if (!f) {
         f = [NSDateFormatter new];
-        f.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"ru_RU"];
+        f.locale = [[NSLocale alloc] initWithLocaleIdentifier:MGL(@"ru_RU")];
         f.dateFormat = fmt;
         [cache setObject:f forKey:fmt];
     }
@@ -94,17 +94,17 @@ NSString *MGFormatListDate(int t) {
     NSDate *d = [NSDate dateWithTimeIntervalSince1970:t];
     if (MGSameDay(t, now)) return [MGFormatter(@"HH:mm") stringFromDate:d];
     if (now - t < 6 * 86400) return [MGFormatter(@"EE") stringFromDate:d];
-    return [MGFormatter(@"dd.MM.yy") stringFromDate:d];
+    return [MGFormatter(MGL(@"dd.MM.yy")) stringFromDate:d];
 }
 
 NSString *MGFormatDay(int t) {
     int now = (int)[[NSDate date] timeIntervalSince1970];
-    if (MGSameDay(t, now)) return @"Сегодня";
-    if (MGSameDay(t, now - 86400)) return @"Вчера";
+    if (MGSameDay(t, now)) return MGL(@"Сегодня");
+    if (MGSameDay(t, now - 86400)) return MGL(@"Вчера");
     NSDate *d = [NSDate dateWithTimeIntervalSince1970:t];
     NSDateComponents *cy = [MGCalendar() components:NSYearCalendarUnit fromDate:d];
     NSDateComponents *ny = [MGCalendar() components:NSYearCalendarUnit fromDate:[NSDate date]];
-    return [MGFormatter(cy.year == ny.year ? @"d MMMM" : @"d MMMM yyyy") stringFromDate:d];
+    return [MGFormatter(cy.year == ny.year ? MGL(@"d MMMM") : MGL(@"d MMMM yyyy")) stringFromDate:d];
 }
 
 NSString *MGFormatDuration(int s) {
@@ -115,10 +115,10 @@ NSString *MGFormatDuration(int s) {
 
 NSString *MGFormatBytes(long long b) {
     if (b <= 0) return @"";
-    if (b < 1024) return [NSString stringWithFormat:@"%lld Б", b];
-    if (b < 1024 * 1024) return [NSString stringWithFormat:@"%.0f КБ", b / 1024.0];
-    if (b < 1024LL * 1024 * 1024) return [NSString stringWithFormat:@"%.1f МБ", b / 1048576.0];
-    return [NSString stringWithFormat:@"%.2f ГБ", b / 1073741824.0];
+    if (b < 1024) return [NSString stringWithFormat:MGL(@"%lld Б"), b];
+    if (b < 1024 * 1024) return [NSString stringWithFormat:MGL(@"%.0f КБ"), b / 1024.0];
+    if (b < 1024LL * 1024 * 1024) return [NSString stringWithFormat:MGL(@"%.1f МБ"), b / 1048576.0];
+    return [NSString stringWithFormat:MGL(@"%.2f ГБ"), b / 1073741824.0];
 }
 
 #pragma mark - Look

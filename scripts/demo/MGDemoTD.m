@@ -16,6 +16,11 @@ static int gNow;
 static NSString *gDir;
 static const long long kMe = 1;
 
+// Язык демо-данных — как у интерфейса приложения
+static NSString *D(NSString *ru, NSString *en) {
+    return [[[[NSBundle mainBundle] preferredLocalizations] objectAtIndex:0] hasPrefix:@"ru"] ? ru : en;
+}
+
 static void push(NSDictionary *d) {
     [gCond lock]; [gQueue addObject:d]; [gCond signal]; [gCond unlock];
 }
@@ -132,75 +137,75 @@ static void buildData(void) {
     push(@{@"@type": @"updateOption", @"name": @"my_id", @"value": @{@"@type": @"optionValueInteger", @"value": @"1"}});
     push(@{@"@type": @"updateConnectionState", @"state": @{@"@type": @"connectionStateReady"}});
     push(@{@"@type": @"updateChatFolders", @"chat_folders": @[
-        @{@"id": @1, @"title": @"Работа"}, @{@"id": @2, @"title": @"Каналы"}, @{@"id": @3, @"title": @"Старые маки"}]});
+        @{@"id": @1, @"title": D(@"Работа", @"Work")}, @{@"id": @2, @"title": D(@"Каналы", @"Channels")}, @{@"id": @3, @"title": D(@"Старые маки", @"Old Macs")}]});
 
-    addUser(kMe, @"Демо", @"", @"demo_user", online, NO);
-    addUser(11, @"Алиса", @"Примерова", @"alisa_example", online, NO);
-    addUser(12, @"Борис", @"Тестов", @"boris_example", nil, NO);
-    addUser(13, @"Вера", @"Образцова", @"vera_example", nil, NO);
-    addUser(14, @"Глеб", @"Макетов", nil, @{@"@type": @"userStatusOffline", @"was_online": @(gNow - 1500)}, NO);
-    addUser(15, @"Погодный бот", @"", @"weather_example_bot", nil, YES);
+    addUser(kMe, D(@"Демо", @"Demo"), @"", @"demo_user", online, NO);
+    addUser(11, D(@"Алиса", @"Alice"), D(@"Примерова", @"Example"), @"alisa_example", online, NO);
+    addUser(12, D(@"Борис", @"Boris"), D(@"Тестов", @"Testman"), @"boris_example", nil, NO);
+    addUser(13, D(@"Вера", @"Vera"), D(@"Образцова", @"Sample"), @"vera_example", nil, NO);
+    addUser(14, D(@"Глеб", @"Gleb"), D(@"Макетов", @"Mockup"), nil, @{@"@type": @"userStatusOffline", @"was_online": @(gNow - 1500)}, NO);
+    addUser(15, D(@"Погодный бот", @"Weather Bot"), @"", @"weather_example_bot", nil, YES);
 
     // --- Личный чат: ответы, фото, голосовое, файл
     NSString *big = landscape(@"sunset.jpg", 1280, 800), *small = landscape(@"sunset-s.jpg", 640, 400);
-    NSDictionary *photo = @{@"@type": @"messagePhoto", @"caption": text(@"Вид с перевала, вчера вечером", nil),
+    NSDictionary *photo = @{@"@type": @"messagePhoto", @"caption": text(D(@"Вид с перевала, вчера вечером", @"View from the pass, last night"), nil),
         @"photo": @{@"sizes": @[@{@"width": @640, @"height": @400, @"photo": fileAt(small, 90000)},
                                 @{@"width": @1280, @"height": @800, @"photo": fileAt(big, 260000)}]}};
     uint8_t wave[63];
     for (int i = 0; i < 63; i++) wave[i] = (uint8_t)(128 + 120 * sin(i * 0.7) * sin(i * 0.13 + 0.4));
     NSString *wf = [[NSData dataWithBytes:wave length:63] base64EncodedStringWithOptions:0];
-    say(11, 11, 1500, T(@"Привет! Ты дома?"), nil);
-    say(11, kMe, 1496, T(@"Да, достал с полки старый MacBook"), nil);
-    say(11, 11, 1490, T(@"Который белый? Он ещё живой?"), nil);
-    say(11, kMe, 1488, T(@"Живее всех живых. 2 ГБ памяти и Mavericks 🙂"), nil);
+    say(11, 11, 1500, T(D(@"Привет! Ты дома?", @"Hi! Are you home?")), nil);
+    say(11, kMe, 1496, T(D(@"Да, достал с полки старый MacBook", @"Yes, just took my old MacBook off the shelf")), nil);
+    say(11, 11, 1490, T(D(@"Который белый? Он ещё живой?", @"The white one? Is it still alive?")), nil);
+    say(11, kMe, 1488, T(D(@"Живее всех живых. 2 ГБ памяти и Mavericks 😊", @"Alive and well. 2 GB of RAM and Mavericks 😊")), nil);
     say(11, 11, 42, photo, nil);
-    say(11, kMe, 40, T(@"Красота! Пришли потом в полном размере"), replyTo(1, 11));
+    say(11, kMe, 40, T(D(@"Красота! Пришли потом в полном размере", @"Beautiful! Send me the full size later")), replyTo(1, 11));
     say(11, 11, 37, @{@"@type": @"messageVoiceNote", @"caption": text(@"", nil),
         @"voice_note": @{@"duration": @14, @"waveform": wf, @"voice": fileAt(nil, 48000)}}, nil);
-    NSString *t = @"Собрал из исходников, всё завелось. Инструкция в README.md";
+    NSString *t = D(@"Собрал из исходников, всё завелось. Инструкция в README.md", @"Built it from source, it just works. Steps are in README.md");
     say(11, kMe, 6, @{@"@type": @"messageText", @"text": text(t, @[entity(t, @"README.md", @{@"@type": @"textEntityTypeCode"})])}, nil);
-    say(11, 11, 4, T(@"Отлично, вечером попробую на своём"), nil);
+    say(11, 11, 4, T(D(@"Отлично, вечером попробую на своём", @"Great, I'll try it on mine tonight")), nil);
 
     // --- Группа
     NSDictionary *club = super(501, NO, @"old_macs_example", 128);
-    say(-501, 13, 190, T(@"Кто-нибудь ставил SSD в iMac 2009 года?"), nil);
-    say(-501, 12, 186, T(@"Ставил, разница огромная. Главное — не потерять винты от экрана"), replyTo(1, -501));
-    say(-501, 13, 185, T(@"А датчик температуры диска?"), nil);
-    say(-501, 12, 183, T(@"Приклеил старый на корпус, вентилятор не шумит"), nil);
-    say(-501, kMe, 60, T(@"У меня так же, третий год работает"), nil);
-    say(-501, 14, 55, @{@"@type": @"messagePoll", @"poll": @{@"question": text(@"Какая система на вашем старом маке?", nil),
+    say(-501, 13, 190, T(D(@"Кто-нибудь ставил SSD в iMac 2009 года?", @"Has anyone put an SSD in a 2009 iMac?")), nil);
+    say(-501, 12, 186, T(D(@"Ставил, разница огромная. Главное — не потерять винты от экрана", @"I have, it's a huge difference. Just don't lose the display screws")), replyTo(1, -501));
+    say(-501, 13, 185, T(D(@"А датчик температуры диска?", @"What about the drive temperature sensor?")), nil);
+    say(-501, 12, 183, T(D(@"Приклеил старый на корпус, вентилятор не шумит", @"Taped the old one to the case, the fan stays quiet")), nil);
+    say(-501, kMe, 60, T(D(@"У меня так же, третий год работает", @"Same here, third year running")), nil);
+    say(-501, 14, 55, @{@"@type": @"messagePoll", @"poll": @{@"question": text(D(@"Какая система на вашем старом маке?", @"What does your old Mac run?"), nil),
         @"options": @[@{@"text": text(@"10.8 Mountain Lion", nil), @"vote_percentage": @23},
                       @{@"text": text(@"10.9 Mavericks", nil), @"vote_percentage": @61},
-                      @{@"text": text(@"Другая", nil), @"vote_percentage": @16}]}}, nil);
-    t = @"Проголосовала. Mavericks — лучшая!";
-    say(-501, 13, 21, @{@"@type": @"messageText", @"text": text(t, @[entity(t, @"лучшая", @{@"@type": @"textEntityTypeBold"})])}, nil);
-    say(-501, 12, 12, @{@"@type": @"messageDocument", @"caption": text(@"Схема разборки", nil),
+                      @{@"text": text(D(@"Другая", @"Other"), nil), @"vote_percentage": @16}]}}, nil);
+    t = D(@"Проголосовала. Mavericks — лучшая!", @"Voted. Mavericks is the best!");
+    say(-501, 13, 21, @{@"@type": @"messageText", @"text": text(t, @[entity(t, D(@"лучшая", @"the best"), @{@"@type": @"textEntityTypeBold"})])}, nil);
+    say(-501, 12, 12, @{@"@type": @"messageDocument", @"caption": text(D(@"Схема разборки", @"Teardown diagram"), nil),
         @"document": @{@"file_name": @"iMac-2009.pdf", @"document": fileAt(nil, 2411724)}}, nil);
 
     // --- Канал
     NSDictionary *news = super(502, YES, @"demo_news_example", 5120);
-    t = @"Демо-канал\nЗдесь бывают новости, ссылки на example.com и #хештеги.";
+    t = D(@"Демо-канал\nЗдесь бывают новости, ссылки на example.com и #хештеги.", @"Demo channel\nNews, links to example.com and #hashtags live here.");
     say(-502, -502, 300, @{@"@type": @"messageText", @"text": text(t, @[
-        entity(t, @"Демо-канал", @{@"@type": @"textEntityTypeBold"}),
+        entity(t, D(@"Демо-канал", @"Demo channel"), @{@"@type": @"textEntityTypeBold"}),
         entity(t, @"example.com", @{@"@type": @"textEntityTypeUrl"}),
-        entity(t, @"#хештеги", @{@"@type": @"textEntityTypeHashtag"})])}, nil);
+        entity(t, D(@"#хештеги", @"#hashtags"), @{@"@type": @"textEntityTypeHashtag"})])}, nil);
 
-    say(12, 12, 95, T(@"Созвон переносим на 15:00"), nil);
-    say(12, kMe, 90, T(@"Хорошо, буду"), nil);
-    say(15, 15, 400, T(@"Завтра −3°, небольшой снег"), nil);
-    say(14, 14, 2900, T(@"Спасибо, получил!"), nil);
-    say(kMe, kMe, 4400, T(@"Список покупок: термопаста, отвёртка T8"), nil);
+    say(12, 12, 95, T(D(@"Созвон переносим на 15:00", @"The call is moved to 15:00")), nil);
+    say(12, kMe, 90, T(D(@"Хорошо, буду", @"OK, I'll be there")), nil);
+    say(15, 15, 400, T(D(@"Завтра −3°, небольшой снег", @"Tomorrow −3°, light snow")), nil);
+    say(14, 14, 2900, T(D(@"Спасибо, получил!", @"Got it, thanks!")), nil);
+    say(kMe, kMe, 4400, T(D(@"Список покупок: термопаста, отвёртка T8", @"Shopping list: thermal paste, T8 screwdriver")), nil);
     NSDictionary *work = super(503, NO, nil, 9);
-    say(-503, 13, 130, T(@"Макеты лежат в общей папке"), nil);
+    say(-503, 13, 130, T(D(@"Макеты лежат в общей папке", @"The mockups are in the shared folder")), nil);
 
-    addChat(11, @"Алиса Примерова", priv(11), 0, NO, YES, nil);
-    addChat(-501, @"Клуб старых маков", club, 3, NO, NO, @[@3]);
-    addChat(12, @"Борис Тестов", priv(12), 0, NO, NO, @[@1]);
-    addChat(-503, @"Проект «Пример»", work, 1, NO, NO, @[@1]);
-    addChat(-502, @"Демо-новости", news, 12, YES, NO, @[@2, @3]);
-    addChat(15, @"Погодный бот", priv(15), 0, YES, NO, nil);
-    addChat(14, @"Глеб Макетов", priv(14), 0, NO, NO, nil);
-    addChat(kMe, @"Избранное", priv(kMe), 0, NO, NO, nil);
+    addChat(11, D(@"Алиса Примерова", @"Alice Example"), priv(11), 0, NO, YES, nil);
+    addChat(-501, D(@"Клуб старых маков", @"Old Mac Club"), club, 3, NO, NO, @[@3]);
+    addChat(12, D(@"Борис Тестов", @"Boris Testman"), priv(12), 0, NO, NO, @[@1]);
+    addChat(-503, D(@"Проект «Пример»", @"Project “Example”"), work, 1, NO, NO, @[@1]);
+    addChat(-502, D(@"Демо-новости", @"Demo News"), news, 12, YES, NO, @[@2, @3]);
+    addChat(15, D(@"Погодный бот", @"Weather Bot"), priv(15), 0, YES, NO, nil);
+    addChat(14, D(@"Глеб Макетов", @"Gleb Mockup"), priv(14), 0, NO, NO, nil);
+    addChat(kMe, D(@"Избранное", @"Saved Messages"), priv(kMe), 0, NO, NO, nil);
 }
 
 static void authState(NSString *t, NSDictionary *more) {
@@ -240,11 +245,11 @@ static NSDictionary *answer(NSDictionary *q) {
             }
         return @{@"@type": @"error", @"code": @404, @"message": @"Not Found"};
     } else if ([t isEqualToString:@"getUserFullInfo"]) {
-        return @{@"@type": @"userFullInfo", @"bio": text(@"Выдуманный собеседник для демо-режима", nil)};
+        return @{@"@type": @"userFullInfo", @"bio": text(D(@"Выдуманный собеседник для демо-режима", @"A made-up contact for demo mode"), nil)};
     } else if ([t isEqualToString:@"getSupergroupFullInfo"]) {
-        return @{@"@type": @"supergroupFullInfo", @"description": @"Выдуманный чат для демо-режима"};
+        return @{@"@type": @"supergroupFullInfo", @"description": D(@"Выдуманный чат для демо-режима", @"A made-up chat for demo mode")};
     } else if ([t isEqualToString:@"downloadFile"] || [t isEqualToString:@"sendMessage"]) {
-        return @{@"@type": @"error", @"code": @400, @"message": @"Демо-режим"};
+        return @{@"@type": @"error", @"code": @400, @"message": D(@"Демо-режим", @"Demo mode")};
     } else if ([t isEqualToString:@"getStorageStatisticsFast"]) {
         return @{@"@type": @"storageStatisticsFast", @"files_size": @18874368, @"file_count": @42, @"database_size": @5242880};
     }

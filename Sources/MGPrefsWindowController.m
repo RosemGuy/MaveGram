@@ -176,8 +176,8 @@ static NSTextField *MGStaticText(NSString *s, NSFont *f, NSColor *c, NSTextAlign
 - (NSArray *)toolbarSelectableItemIdentifiers:(NSToolbar *)t { return [self paneIds]; }
 
 static NSString *MGPaneTitle(NSString *pid) {
-    return [@{kPaneGeneral: @"Основные", kPaneNotify: @"Уведомления", kPaneNetwork: @"Сеть",
-              kPaneAccount: @"Учётная запись"} objectForKey:pid];
+    return [@{kPaneGeneral: MGL(@"Основные"), kPaneNotify: MGL(@"Уведомления"), kPaneNetwork: MGL(@"Сеть"),
+              kPaneAccount: MGL(@"Учётная запись")} objectForKey:pid];
 }
 
 // Иконки — те же, что у соответствующих панелей Системных настроек
@@ -275,28 +275,28 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
 - (NSView *)buildGeneral {
     MGForm *f = [MGForm new];
     _theme = MGPopup(MGThemeNames(), 180, self, @selector(themeChanged:));
-    [f row:@"Оформление чата:" control:_theme];
-    [f note:@"Меняет фон переписки и цвет пузырей. Окна и списки остаются стандартными."];
+    [f row:MGL(@"Оформление чата:") control:_theme];
+    [f note:MGL(@"Меняет фон переписки и цвет пузырей. Окна и списки остаются стандартными.")];
     [f separator];
     _storageInfo = MGStaticText(@"", [NSFont systemFontOfSize:13], nil, NSLeftTextAlignment);
     _storageInfo.frame = NSMakeRect(0, 0, kWidth - kControlX - 20, 34);
-    [f row:@"Хранилище:" control:_storageInfo];
-    [f row:nil control:MGPushButton(@"Очистить кэш медиа", self, @selector(clearCache:))];
-    [f note:@"Загруженные фото, видео и голосовые удаляются с диска и при необходимости скачиваются заново."];
+    [f row:MGL(@"Хранилище:") control:_storageInfo];
+    [f row:nil control:MGPushButton(MGL(@"Очистить кэш медиа"), self, @selector(clearCache:))];
+    [f note:MGL(@"Загруженные фото, видео и голосовые удаляются с диска и при необходимости скачиваются заново.")];
     return [f finish];
 }
 
 - (NSView *)buildNotify {
     MGForm *f = [MGForm new];
-    _notify = MGCheck(@"Показывать уведомления о новых сообщениях", self, @selector(notifyChanged:));
-    [f row:@"Уведомления:" control:_notify];
-    _preview = MGCheck(@"Показывать текст сообщения", self, @selector(notifyChanged:));
+    _notify = MGCheck(MGL(@"Показывать уведомления о новых сообщениях"), self, @selector(notifyChanged:));
+    [f row:MGL(@"Уведомления:") control:_notify];
+    _preview = MGCheck(MGL(@"Показывать текст сообщения"), self, @selector(notifyChanged:));
     [f row:nil control:_preview];
-    _sound = MGCheck(@"Воспроизводить звук", self, @selector(notifyChanged:));
+    _sound = MGCheck(MGL(@"Воспроизводить звук"), self, @selector(notifyChanged:));
     [f row:nil control:_sound];
-    [f note:@"Стиль и расположение баннеров задаются в Системных настройках, в разделе «Уведомления»."];
-    NSButton *test = MGPushButton(@"Проверить", nil, @selector(sendTestNotification:));   // ловит делегат приложения
-    NSButton *sys = MGPushButton(@"Системные настройки…", self, @selector(openSystemNotifications:));
+    [f note:MGL(@"Стиль и расположение баннеров задаются в Системных настройках, в разделе «Уведомления».")];
+    NSButton *test = MGPushButton(MGL(@"Проверить"), nil, @selector(sendTestNotification:));   // ловит делегат приложения
+    NSButton *sys = MGPushButton(MGL(@"Системные настройки…"), self, @selector(openSystemNotifications:));
     NSRect r = sys.frame; r.origin.x = NSMaxX(test.frame) - 2; sys.frame = r;
     [f row:nil control:test];
     [f gap:-(test.frame.size.height + 8)];   // вторая кнопка — в той же строке
@@ -306,20 +306,20 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
 
 - (NSView *)buildNetwork {
     MGForm *f = [MGForm new];
-    _type = MGPopup(@[@"Без прокси", @"SOCKS5", @"MTProto", @"HTTP"], 160, self, @selector(typeChanged:));
-    [f row:@"Прокси:" control:_type];
-    _server = MGField(190, @"адрес");
-    [f row:@"Сервер:" control:_server];
-    _port = MGField(70, @"порт");
+    _type = MGPopup(@[MGL(@"Без прокси"), @"SOCKS5", @"MTProto", @"HTTP"], 160, self, @selector(typeChanged:));
+    [f row:MGL(@"Прокси:") control:_type];
+    _server = MGField(190, MGL(@"адрес"));
+    [f row:MGL(@"Сервер:") control:_server];
+    _port = MGField(70, MGL(@"порт"));
     NSRect pr = _port.frame; pr.origin.x = kControlX + 198; _port.frame = pr;
     [f gap:-(22 + 8)];
     [f row:nil control:_port];
     _user = MGField(268, nil);
-    _userLabel = [f row:@"Пользователь:" control:_user];
+    _userLabel = [f row:MGL(@"Пользователь:") control:_user];
     _pass = [[NSSecureTextField alloc] initWithFrame:NSMakeRect(0, 0, 268, 22)];
-    _passLabel = [f row:@"Пароль:" control:_pass];
-    [f note:@"Нужен, только если Telegram заблокирован в вашей сети. Для MTProto в поле «Secret» вставьте ключ из ссылки прокси."];
-    [f row:nil control:MGPushButton(@"Применить", self, @selector(applyProxy:))];
+    _passLabel = [f row:MGL(@"Пароль:") control:_pass];
+    [f note:MGL(@"Нужен, только если Telegram заблокирован в вашей сети. Для MTProto в поле «Secret» вставьте ключ из ссылки прокси.")];
+    [f row:nil control:MGPushButton(MGL(@"Применить"), self, @selector(applyProxy:))];
     return [f finish];
 }
 
@@ -340,13 +340,13 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
     _accUser = MGStaticText(@"", [NSFont systemFontOfSize:13], nil, NSLeftTextAlignment);
     _accUser.frame = NSMakeRect(0, 0, kWidth - kControlX - 20, 17);
     _accUser.selectable = YES;
-    [f row:@"Имя пользователя:" control:_accUser];
+    [f row:MGL(@"Имя пользователя:") control:_accUser];
     [f separator];
-    _logout = MGPushButton(@"Выйти…", self, @selector(logOut:));
-    [f row:@"Сеанс:" control:_logout];
-    [f note:@"При выходе локальная база сообщений на этом Mac будет удалена."];
+    _logout = MGPushButton(MGL(@"Выйти…"), self, @selector(logOut:));
+    [f row:MGL(@"Сеанс:") control:_logout];
+    [f note:MGL(@"При выходе локальная база сообщений на этом Mac будет удалена.")];
     NSString *ver = [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"] ?: @"";
-    NSTextField *about = MGStaticText([NSString stringWithFormat:@"MaveGram %@ — неофициальный клиент Telegram", ver],
+    NSTextField *about = MGStaticText([NSString stringWithFormat:MGL(@"MaveGram %@ — неофициальный клиент Telegram"), ver],
                                       [NSFont systemFontOfSize:11], [NSColor colorWithCalibratedWhite:0.5 alpha:1], NSCenterTextAlignment);
     about.frame = NSMakeRect(20, 0, kWidth - 40, 16);
     [f gap:6];
@@ -404,9 +404,9 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
     BOOL ready = [store.authStateType isEqualToString:@"authorizationStateReady"];
     _logout.enabled = ready;
     MGUser *me = ready && store.myUserId ? [store userWithId:store.myUserId] : nil;
-    _accName.stringValue = me.fullName ?: (ready ? @"" : @"Вход не выполнен");
+    _accName.stringValue = me.fullName ?: (ready ? @"" : MGL(@"Вход не выполнен"));
     _accPhone.stringValue = me.phone.length ? [@"+" stringByAppendingString:me.phone] : @"";
-    _accUser.stringValue = me.username.length ? [@"@" stringByAppendingString:me.username] : @"не задано";
+    _accUser.stringValue = me.username.length ? [@"@" stringByAppendingString:me.username] : MGL(@"не задано");
     _avatar.name = me.fullName ?: @"?";
     _avatar.peerId = me ? store.myUserId : 0;
     [_avatar setNeedsDisplay:YES];
@@ -428,7 +428,7 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
     _userLabel.textColor = (on && t != 2) ? [NSColor controlTextColor] : [NSColor disabledControlTextColor];
     _pass.enabled = on;
     _passLabel.textColor = on ? [NSColor controlTextColor] : [NSColor disabledControlTextColor];
-    _passLabel.stringValue = (t == 2) ? @"Secret:" : @"Пароль:";
+    _passLabel.stringValue = (t == 2) ? @"Secret:" : MGL(@"Пароль:");
 }
 
 - (void)applyProxy:(id)sender {
@@ -446,12 +446,12 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
 
 - (void)refreshStorage {
     unsigned long long mem = MGPhysicalMemory();
-    NSString *mode = MGIsLowMemoryMac() ? @"экономный режим" : @"обычный режим";
-    _storageInfo.stringValue = [NSString stringWithFormat:@"ОЗУ %@, %@", MGFormatBytes((long long)mem), mode];
+    NSString *mode = MGIsLowMemoryMac() ? MGL(@"экономный режим") : MGL(@"обычный режим");
+    _storageInfo.stringValue = [NSString stringWithFormat:MGL(@"ОЗУ %@, %@"), MGFormatBytes((long long)mem), mode];
     if (![[MGStore shared].authStateType isEqualToString:@"authorizationStateReady"]) return;
     [[MGTDClient shared] send:@{@"@type": @"getStorageStatisticsFast"} handler:^(NSDictionary *r) {
         if (MGIsError(r)) return;
-        self->_storageInfo.stringValue = [NSString stringWithFormat:@"Файлы: %@ (%d шт.), база: %@\nОЗУ %@, %@",
+        self->_storageInfo.stringValue = [NSString stringWithFormat:MGL(@"Файлы: %@ (%d шт.), база: %@\nОЗУ %@, %@"),
             MGFormatBytes(MGLong(r, @"files_size")), MGInt(r, @"file_count"),
             MGFormatBytes(MGLong(r, @"database_size")), MGFormatBytes((long long)mem), mode];
     }];
@@ -467,8 +467,8 @@ static NSTextField *MGField(CGFloat width, NSString *placeholder) {
 }
 
 - (void)logOut:(id)sender {
-    NSAlert *a = [NSAlert alertWithMessageText:@"Выйти из учётной записи?" defaultButton:@"Выйти" alternateButton:@"Отменить"
-                                   otherButton:nil informativeTextWithFormat:@"Локальная база сообщений на этом Mac будет удалена."];
+    NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Выйти из учётной записи?") defaultButton:MGL(@"Выйти") alternateButton:MGL(@"Отмена")
+                                   otherButton:nil informativeTextWithFormat:@"%@", MGL(@"Локальная база сообщений на этом Mac будет удалена.")];
     [a beginSheetModalForWindow:self.window modalDelegate:self didEndSelector:@selector(logoutAlertDidEnd:code:context:)
                     contextInfo:NULL];
 }

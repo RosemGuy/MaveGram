@@ -32,11 +32,11 @@ static BOOL MGChatMatches(MGChat *c, MGFilter f) {
 
 static NSString *MGFilterTitle(MGFilter f) {
     switch (f) {
-        case MGFilterAll: return @"Все чаты";
-        case MGFilterPrivate: return @"Личные";
-        case MGFilterGroups: return @"Группы";
-        case MGFilterChannels: return @"Каналы";
-        case MGFilterUnread: return @"Непрочитанные";
+        case MGFilterAll: return MGL(@"Все чаты");
+        case MGFilterPrivate: return MGL(@"Личные");
+        case MGFilterGroups: return MGL(@"Группы");
+        case MGFilterChannels: return MGL(@"Каналы");
+        case MGFilterUnread: return MGL(@"Непрочитанные");
         default: return @"";
     }
 }
@@ -299,7 +299,7 @@ static void MGDrawTemplate(NSImage *mask, NSRect r, BOOL selected) {
     gear.image = [NSImage imageNamed:NSImageNameActionTemplate];
     gear.imagePosition = NSImageOnly;
     gear.target = self; gear.action = @selector(showActionMenu:);
-    gear.toolTip = @"Настройки и оформление";
+    gear.toolTip = MGL(@"Настройки и оформление");
     [sideBar addSubview:gear];
 
     // --- Список чатов ---
@@ -310,7 +310,7 @@ static void MGDrawTemplate(NSImage *mask, NSRect r, BOOL selected) {
     _searchBar.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin;
     _search = [[NSSearchField alloc] initWithFrame:NSMakeRect(8, 6, listW - 16, 22)];
     _search.autoresizingMask = NSViewWidthSizable;
-    [[_search cell] setPlaceholderString:@"Поиск"];
+    [[_search cell] setPlaceholderString:MGL(@"Поиск")];
     _search.delegate = self;
     [_searchBar addSubview:_search];
     [_listPanel addSubview:_searchBar];
@@ -363,10 +363,10 @@ static void MGDrawTemplate(NSImage *mask, NSRect r, BOOL selected) {
     // Только «Все чаты», архив и папки пользователя (раздела «ЧАТЫ» с фильтрами нет)
     [items addObject:@{@"type": @"filter", @"filter": @(MGFilterAll)}];
     if ([store sortedChatsInList:@"archive"].count || [_listKey isEqualToString:@"archive"])
-        [items addObject:@{@"type": @"list", @"key": @"archive", @"title": @"Архив"}];
+        [items addObject:@{@"type": @"list", @"key": @"archive", @"title": MGL(@"Архив")}];
     NSArray *folders = store.chatFolders;
     if (folders.count) {
-        [items addObject:@{@"type": @"header", @"title": @"ПАПКИ"}];
+        [items addObject:@{@"type": @"header", @"title": MGL(@"ПАПКИ")}];
         for (NSDictionary *f in folders)
             [items addObject:@{@"type": @"list", @"key": [NSString stringWithFormat:@"f%@", [f objectForKey:@"id"]],
                                @"title": [f objectForKey:@"title"]}];
@@ -395,9 +395,9 @@ static void MGDrawTemplate(NSImage *mask, NSRect r, BOOL selected) {
 
 - (void)showActionMenu:(NSButton *)sender {
     NSMenu *m = [[NSMenu alloc] initWithTitle:@""];
-    [m addItemWithTitle:@"Настройки…" action:@selector(showPreferences:) keyEquivalent:@""];
+    [m addItemWithTitle:MGL(@"Настройки…") action:@selector(showPreferences:) keyEquivalent:@""];
     [m addItem:[NSMenuItem separatorItem]];
-    NSMenuItem *head = [m addItemWithTitle:@"Оформление чата" action:nil keyEquivalent:@""];
+    NSMenuItem *head = [m addItemWithTitle:MGL(@"Оформление чата") action:nil keyEquivalent:@""];
     [head setEnabled:NO];
     NSArray *names = MGThemeNames();
     for (NSUInteger i = 0; i < names.count; i++) {

@@ -117,25 +117,25 @@ static CGFloat MGHeightFor(NSTextField *l, CGFloat w) {
     MGStore *store = [MGStore shared];
     MGUser *u = [self user];
     if (u) {
-        if (u.phone.length) [rows addObject:@[@"мобильный", [@"+" stringByAppendingString:u.phone]]];
-        if (u.username.length) [rows addObject:@[@"имя польз.", [@"@" stringByAppendingString:u.username],
+        if (u.phone.length) [rows addObject:@[MGL(@"мобильный"), [@"+" stringByAppendingString:u.phone]]];
+        if (u.username.length) [rows addObject:@[MGL(@"имя польз."), [@"@" stringByAppendingString:u.username],
                                                  [NSString stringWithFormat:@"https://t.me/%@", u.username]]];
         NSString *bio = MGStr(MGDict(_full, @"bio"), @"text");
-        if (bio.length) [rows addObject:@[@"о себе", bio]];
-        if (u.isBot) [rows addObject:@[@"тип", @"бот"]];
+        if (bio.length) [rows addObject:@[MGL(@"о себе"), bio]];
+        if (u.isBot) [rows addObject:@[MGL(@"тип"), MGL(@"бот")]];
     } else {
         NSDictionary *sg = [store supergroupForChat:_chat];
         NSString *username = MGFirst(MGArray(MGDict(sg, @"usernames"), @"active_usernames"));
-        if (username.length) [rows addObject:@[@"ссылка", [@"t.me/" stringByAppendingString:username],
+        if (username.length) [rows addObject:@[MGL(@"ссылка"), [@"t.me/" stringByAppendingString:username],
                                                [NSString stringWithFormat:@"https://t.me/%@", username]]];
         else {
             NSString *invite = MGStr(MGDict(_full, @"invite_link"), @"invite_link");
-            if (invite.length) [rows addObject:@[@"приглашение", invite, invite]];
+            if (invite.length) [rows addObject:@[MGL(@"приглашение"), invite, invite]];
         }
         NSString *desc = MGStr(_full, @"description");
-        if (desc.length) [rows addObject:@[@"описание", desc]];
+        if (desc.length) [rows addObject:@[MGL(@"описание"), desc]];
         int members = MGInt(_full, @"member_count") ?: MGInt(sg, @"member_count") ?: MGInt([store basicGroupForChat:_chat], @"member_count");
-        if (members > 0) [rows addObject:@[_chat.kind == MGChatKindChannel ? @"подписчики" : @"участники",
+        if (members > 0) [rows addObject:@[_chat.kind == MGChatKindChannel ? MGL(@"подписчики") : MGL(@"участники"),
                                            [NSString stringWithFormat:@"%d", members]]];
     }
     return rows;
@@ -156,7 +156,7 @@ static CGFloat MGHeightFor(NSTextField *l, CGFloat w) {
     CGFloat nameH = MGHeightFor(name, W - 110);
     name.frame = NSMakeRect(100, 0, W - 116, nameH);
     NSString *subtitle = [store subtitleForChat:_chat];
-    if (!subtitle.length) subtitle = _chat.kind == MGChatKindChannel ? @"канал" : (_chat.kind == MGChatKindGroup ? @"группа" : @"");
+    if (!subtitle.length) subtitle = _chat.kind == MGChatKindChannel ? MGL(@"канал") : (_chat.kind == MGChatKindGroup ? MGL(@"группа") : @"");
     NSTextField *sub = MGLabel(subtitle, [NSFont systemFontOfSize:12], [NSColor colorWithCalibratedWhite:0.45 alpha:1], NSLeftTextAlignment);
     CGFloat subH = MGHeightFor(sub, W - 116);
     CGFloat ny = y + MAX(0, (70 - nameH - subH - 2) / 2);
@@ -206,7 +206,7 @@ static CGFloat MGHeightFor(NSTextField *l, CGFloat w) {
     // Кнопка звука — для групп и каналов (и личных чатов тоже: стандартное действие)
     NSButton *mute = [[NSButton alloc] initWithFrame:NSMakeRect(0, 0, 220, 30)];
     mute.bezelStyle = NSRoundedBezelStyle;
-    mute.title = [store isChatMuted:_chat] ? @"Включить уведомления" : @"Выключить уведомления";
+    mute.title = [store isChatMuted:_chat] ? MGL(@"Включить уведомления") : MGL(@"Выключить уведомления");
     mute.target = self; mute.action = @selector(toggleMute:);
     [mute sizeToFit];
     NSRect mf = mute.frame;

@@ -15,6 +15,9 @@ NSDictionary *MGDict(NSDictionary *d, NSString *key);
 NSArray      *MGArray(NSDictionary *d, NSString *key);
 NSString     *MGType(NSDictionary *d);
 
+// --- Перевод: ключ — русский текст, перевод в Resources/<язык>.lproj/Localizable.strings ---
+#define MGL(s) [[NSBundle mainBundle] localizedStringForKey:(s) value:nil table:nil]
+
 // --- Форматирование ---
 NSString *MGFormatListDate(int unixTime);      // «12:34», «Пн», «12.03.14»
 NSString *MGFormatTime(int unixTime);          // «12:34»

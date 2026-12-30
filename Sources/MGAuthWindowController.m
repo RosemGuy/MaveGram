@@ -47,7 +47,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
     NSWindow *w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 440, 380)
                                               styleMask:NSTitledWindowMask | NSClosableWindowMask | NSMiniaturizableWindowMask
                                                 backing:NSBackingStoreBuffered defer:YES];
-    w.title = @"MaveGram — вход";
+    w.title = MGL(@"MaveGram — вход");
     if ((self = [super initWithWindow:w])) {
         w.delegate = self;
         [self buildUI];
@@ -98,7 +98,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
 
     _next = [[NSButton alloc] initWithFrame:NSMakeRect(W - 20 - 120, 14, 120, 32)];
     _next.bezelStyle = NSRoundedBezelStyle;
-    _next.title = @"Далее";
+    _next.title = MGL(@"Далее");
     _next.keyEquivalent = @"\r";
     _next.target = self; _next.action = @selector(next:);
     [v addSubview:_next];
@@ -112,7 +112,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
 
     _proxy = [[NSButton alloc] initWithFrame:NSMakeRect(14, 14, 110, 32)];
     _proxy.bezelStyle = NSRoundedBezelStyle;
-    _proxy.title = @"Прокси…";
+    _proxy.title = MGL(@"Прокси…");
     _proxy.target = nil; _proxy.action = @selector(showPreferences:);   // по цепочке ответчиков до AppDelegate
     [v addSubview:_proxy];
 
@@ -156,94 +156,94 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
     NSString *tt = MGType(type);
     NSString *phone = MGStr(info, @"phone_number") ?: @"";
     if ([tt isEqualToString:@"authenticationCodeTypeTelegramMessage"])
-        return @"Мы отправили код в приложение Telegram на другом вашем устройстве.";
+        return MGL(@"Мы отправили код в приложение Telegram на другом вашем устройстве.");
     if ([tt hasPrefix:@"authenticationCodeTypeSms"])
-        return [NSString stringWithFormat:@"Мы отправили SMS с кодом на номер +%@.", phone];
+        return [NSString stringWithFormat:MGL(@"Мы отправили SMS с кодом на номер +%@."), phone];
     if ([tt isEqualToString:@"authenticationCodeTypeCall"])
-        return @"Вам позвонят и продиктуют код.";
+        return MGL(@"Вам позвонят и продиктуют код.");
     if ([tt isEqualToString:@"authenticationCodeTypeFlashCall"] || [tt isEqualToString:@"authenticationCodeTypeMissedCall"])
-        return @"Вам поступит звонок. Введите последние цифры номера, с которого звонили.";
+        return MGL(@"Вам поступит звонок. Введите последние цифры номера, с которого звонили.");
     if ([tt isEqualToString:@"authenticationCodeTypeFragment"])
-        return @"Код отправлен в анонимный номер на fragment.com.";
-    return @"Введите код подтверждения.";
+        return MGL(@"Код отправлен в анонимный номер на fragment.com.");
+    return MGL(@"Введите код подтверждения.");
 }
 
 - (void)applyStep {
     _field1.stringValue = @""; _field2.stringValue = @""; _secure.stringValue = @"";
     _field1.hidden = YES; _field2.hidden = YES; _secure.hidden = YES; _alt.hidden = YES;
     _next.hidden = NO;
-    _next.title = @"Далее";
+    _next.title = MGL(@"Далее");
     NSTextField *focus = nil;
 
     switch (_step) {
         case MGAuthStepLoading:
-            _title.stringValue = @"Подключение…";
+            _title.stringValue = MGL(@"Подключение…");
             _info.stringValue = @"";
             _next.hidden = YES;
             break;
         case MGAuthStepApi:
-            _title.stringValue = @"Ключи API";
-            _info.stringValue = @"Получите api_id и api_hash на my.telegram.org (раздел API development tools). Их нужно ввести один раз.";
+            _title.stringValue = MGL(@"Ключи API");
+            _info.stringValue = MGL(@"Получите api_id и api_hash на my.telegram.org (раздел API development tools). Их нужно ввести один раз.");
             _field1.hidden = NO; _field2.hidden = NO;
-            [[_field1 cell] setPlaceholderString:@"api_id (число)"];
+            [[_field1 cell] setPlaceholderString:MGL(@"api_id (число)")];
             [[_field2 cell] setPlaceholderString:@"api_hash"];
             focus = _field1;
             break;
         case MGAuthStepPhone:
-            _title.stringValue = @"Ваш номер телефона";
-            _info.stringValue = @"Введите номер в международном формате, вместе с кодом страны.";
+            _title.stringValue = MGL(@"Ваш номер телефона");
+            _info.stringValue = MGL(@"Введите номер в международном формате, вместе с кодом страны.");
             _field1.hidden = NO;
             [[_field1 cell] setPlaceholderString:@"+7 900 000-00-00"];
             focus = _field1;
             break;
         case MGAuthStepCode: {
-            _title.stringValue = @"Код подтверждения";
+            _title.stringValue = MGL(@"Код подтверждения");
             _info.stringValue = [self codeDescription];
             _field1.hidden = NO;
-            [[_field1 cell] setPlaceholderString:@"Код"];
+            [[_field1 cell] setPlaceholderString:MGL(@"Код")];
             _alt.hidden = NO;
             BOOL canResend = MGDict(MGDict(_state, @"code_info"), @"next_type") != nil;
-            _alt.title = canResend ? @"Отправить код другим способом" : @"Изменить номер";
+            _alt.title = canResend ? MGL(@"Отправить код другим способом") : MGL(@"Изменить номер");
             focus = _field1;
             break;
         }
         case MGAuthStepPassword: {
-            _title.stringValue = @"Облачный пароль";
+            _title.stringValue = MGL(@"Облачный пароль");
             NSString *hint = MGStr(_state, @"password_hint");
-            _info.stringValue = hint.length ? [NSString stringWithFormat:@"Включена двухэтапная проверка. Подсказка: %@", hint]
-                                            : @"Включена двухэтапная проверка. Введите облачный пароль.";
+            _info.stringValue = hint.length ? [NSString stringWithFormat:MGL(@"Включена двухэтапная проверка. Подсказка: %@"), hint]
+                                            : MGL(@"Включена двухэтапная проверка. Введите облачный пароль.");
             _secure.hidden = NO;
-            [[_secure cell] setPlaceholderString:@"Пароль"];
-            _alt.hidden = NO; _alt.title = @"Изменить номер";
+            [[_secure cell] setPlaceholderString:MGL(@"Пароль")];
+            _alt.hidden = NO; _alt.title = MGL(@"Изменить номер");
             focus = _secure;
             break;
         }
         case MGAuthStepRegistration:
-            _title.stringValue = @"Регистрация";
-            _info.stringValue = @"Этот номер ещё не зарегистрирован. Введите имя, чтобы создать аккаунт.";
+            _title.stringValue = MGL(@"Регистрация");
+            _info.stringValue = MGL(@"Этот номер ещё не зарегистрирован. Введите имя, чтобы создать аккаунт.");
             _field1.hidden = NO; _field2.hidden = NO;
-            [[_field1 cell] setPlaceholderString:@"Имя"];
-            [[_field2 cell] setPlaceholderString:@"Фамилия (необязательно)"];
+            [[_field1 cell] setPlaceholderString:MGL(@"Имя")];
+            [[_field2 cell] setPlaceholderString:MGL(@"Фамилия (необязательно)")];
             focus = _field1;
             break;
         case MGAuthStepEmail:
-            _title.stringValue = @"Адрес эл. почты";
-            _info.stringValue = @"Telegram просит привязать почту для входа.";
+            _title.stringValue = MGL(@"Адрес эл. почты");
+            _info.stringValue = MGL(@"Telegram просит привязать почту для входа.");
             _field1.hidden = NO;
             [[_field1 cell] setPlaceholderString:@"name@example.com"];
             focus = _field1;
             break;
         case MGAuthStepEmailCode:
-            _title.stringValue = @"Код из письма";
-            _info.stringValue = @"Мы отправили код на вашу почту.";
+            _title.stringValue = MGL(@"Код из письма");
+            _info.stringValue = MGL(@"Мы отправили код на вашу почту.");
             _field1.hidden = NO;
-            [[_field1 cell] setPlaceholderString:@"Код"];
+            [[_field1 cell] setPlaceholderString:MGL(@"Код")];
             focus = _field1;
             break;
         case MGAuthStepUnsupported:
-            _title.stringValue = @"Нужно другое устройство";
-            _info.stringValue = @"Этот способ входа пока не поддерживается. Войдите по номеру телефона.";
-            _alt.hidden = NO; _alt.title = @"Войти по номеру";
+            _title.stringValue = MGL(@"Нужно другое устройство");
+            _info.stringValue = MGL(@"Этот способ входа пока не поддерживается. Войдите по номеру телефона.");
+            _alt.hidden = NO; _alt.title = MGL(@"Войти по номеру");
             _next.hidden = YES;
             break;
     }
@@ -272,27 +272,27 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
 }
 
 - (void)showError:(NSDictionary *)r {
-    NSString *m = MGStr(r, @"message") ?: @"Ошибка";
+    NSString *m = MGStr(r, @"message") ?: MGL(@"Ошибка");
     NSDictionary *known = @{
-        @"PHONE_NUMBER_INVALID": @"Неверный номер телефона.",
-        @"PHONE_NUMBER_BANNED": @"Этот номер заблокирован в Telegram.",
-        @"PHONE_CODE_INVALID": @"Неверный код.",
-        @"PHONE_CODE_EXPIRED": @"Код устарел, запросите новый.",
-        @"PASSWORD_HASH_INVALID": @"Неверный пароль.",
-        @"FIRSTNAME_INVALID": @"Недопустимое имя.",
-        @"EMAIL_INVALID": @"Неверный адрес почты.",
-        @"CODE_INVALID": @"Неверный код.",
-        @"UPDATE_APP_TO_LOGIN": @"Сервер требует обновить TDLib. Пересоберите libtdjson из свежих исходников.",
+        @"PHONE_NUMBER_INVALID": MGL(@"Неверный номер телефона."),
+        @"PHONE_NUMBER_BANNED": MGL(@"Этот номер заблокирован в Telegram."),
+        @"PHONE_CODE_INVALID": MGL(@"Неверный код."),
+        @"PHONE_CODE_EXPIRED": MGL(@"Код устарел, запросите новый."),
+        @"PASSWORD_HASH_INVALID": MGL(@"Неверный пароль."),
+        @"FIRSTNAME_INVALID": MGL(@"Недопустимое имя."),
+        @"EMAIL_INVALID": MGL(@"Неверный адрес почты."),
+        @"CODE_INVALID": MGL(@"Неверный код."),
+        @"UPDATE_APP_TO_LOGIN": MGL(@"Сервер требует обновить TDLib. Пересоберите libtdjson из свежих исходников."),
     };
     if ([m isEqualToString:@"API_ID_INVALID"] || [m isEqualToString:@"API_ID_PUBLISHED_FLOOD"]) {
-        _error.stringValue = @"api_id/api_hash не подошли. Введите их заново.";
+        _error.stringValue = MGL(@"api_id/api_hash не подошли. Введите их заново.");
         [[MGStore shared] resetApiCredentialsAndRestart];
         return;
     }
     NSString *text = [known objectForKey:m];
     if (!text && [m hasPrefix:@"Too Many Requests: retry after "]) {
         int s = [[m substringFromIndex:31] intValue];
-        text = [NSString stringWithFormat:@"Слишком много попыток. Повторите через %@.", MGFormatDuration(s)];
+        text = [NSString stringWithFormat:MGL(@"Слишком много попыток. Повторите через %@."), MGFormatDuration(s)];
     }
     _error.stringValue = text ?: m;
 }
@@ -307,7 +307,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
         case MGAuthStepApi: {
             NSInteger apiId = [[self trimmed:_field1] integerValue];
             NSString *hash = [self trimmed:_field2];
-            if (apiId <= 0 || hash.length < 16) { _error.stringValue = @"Проверьте api_id и api_hash."; return; }
+            if (apiId <= 0 || hash.length < 16) { _error.stringValue = MGL(@"Проверьте api_id и api_hash."); return; }
             NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
             [d setInteger:apiId forKey:MGDefaultsApiId];
             [d setObject:hash forKey:MGDefaultsApiHash];
@@ -324,7 +324,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
                 unichar c = [raw characterAtIndex:i];
                 if (c >= '0' && c <= '9') [digits appendFormat:@"%C", c];
             }
-            if (digits.length < 7) { _error.stringValue = @"Введите номер полностью."; return; }
+            if (digits.length < 7) { _error.stringValue = MGL(@"Введите номер полностью."); return; }
             _forcePhone = NO;
             [self send:@{@"@type": @"setAuthenticationPhoneNumber", @"phone_number": digits}];
             break;
@@ -341,7 +341,7 @@ static NSTextField *MGLabel(NSRect frame, NSFont *font, NSColor *color, NSTextAl
             break;
         case MGAuthStepRegistration: {
             NSString *first = [self trimmed:_field1];
-            if (!first.length) { _error.stringValue = @"Введите имя."; return; }
+            if (!first.length) { _error.stringValue = MGL(@"Введите имя."); return; }
             [self send:@{@"@type": @"registerUser", @"first_name": first, @"last_name": [self trimmed:_field2],
                          @"disable_notification": @NO}];
             break;

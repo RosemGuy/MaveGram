@@ -3,6 +3,7 @@
 //
 
 #import "MGVideoNote.h"
+#import "MGUtil.h"
 #import <AVFoundation/AVFoundation.h>
 #import <QuartzCore/QuartzCore.h>
 #import <objc/message.h>
@@ -176,7 +177,7 @@ static MGVideoNoteRecorder *gRecorder;
     NSView *v = self.window.contentView;
     v.wantsLayer = YES;
 
-    NSTextField *title = [self label:@"Видеосообщение" font:[NSFont boldSystemFontOfSize:13] frame:NSMakeRect(20, 370, 300, 18)];
+    NSTextField *title = [self label:MGL(@"Видеосообщение") font:[NSFont boldSystemFontOfSize:13] frame:NSMakeRect(20, 370, 300, 18)];
     title.alignment = NSCenterTextAlignment;
     [v addSubview:title];
 
@@ -205,14 +206,14 @@ static MGVideoNoteRecorder *gRecorder;
     _time.textColor = [NSColor colorWithCalibratedWhite:0.35 alpha:1];
     [v addSubview:_time];
 
-    _record = [self button:@"Запись" action:@selector(toggleRecord:) frame:NSMakeRect(120, 46, 100, 32)];
+    _record = [self button:MGL(@"Запись") action:@selector(toggleRecord:) frame:NSMakeRect(120, 46, 100, 32)];
     _record.keyEquivalent = @" ";
     [v addSubview:_record];
 
-    _cancel = [self button:@"Отменить" action:@selector(cancel:) frame:NSMakeRect(14, 10, 110, 32)];
+    _cancel = [self button:MGL(@"Отмена") action:@selector(cancel:) frame:NSMakeRect(14, 10, 110, 32)];
     _cancel.keyEquivalent = @"\e";
     [v addSubview:_cancel];
-    _send = [self button:@"Отправить" action:@selector(sendNote:) frame:NSMakeRect(216, 10, 110, 32)];
+    _send = [self button:MGL(@"Отправить") action:@selector(sendNote:) frame:NSMakeRect(216, 10, 110, 32)];
     _send.keyEquivalent = @"\r";
     _send.enabled = NO;
     [v addSubview:_send];
@@ -249,10 +250,10 @@ static MGVideoNoteRecorder *gRecorder;
 
 - (void)startCamera {
     AVCaptureDevice *cam = [AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo];
-    if (!cam) { [self showProblem:@"Камера не найдена"]; return; }
+    if (!cam) { [self showProblem:MGL(@"Камера не найдена")]; return; }
     NSError *err = nil;
     AVCaptureDeviceInput *vin = [AVCaptureDeviceInput deviceInputWithDevice:cam error:&err];
-    if (!vin) { [self showProblem:err.localizedDescription ?: @"Не удалось включить камеру"]; return; }
+    if (!vin) { [self showProblem:err.localizedDescription ?: MGL(@"Не удалось включить камеру")]; return; }
 
     _q = dispatch_queue_create("mavegram.videonote", DISPATCH_QUEUE_SERIAL);
     _session = [AVCaptureSession new];
@@ -287,7 +288,7 @@ static MGVideoNoteRecorder *gRecorder;
     [_preview.layer addSublayer:pl];
 
     [_session startRunning];
-    if (!_hasAudio) _time.stringValue = @"0:00 / 1:00 — без звука (микрофон не найден)";
+    if (!_hasAudio) _time.stringValue = MGL(@"0:00 / 1:00 — без звука (микрофон не найден)");
 }
 
 - (void)captureOutput:(AVCaptureOutput *)output didOutputSampleBuffer:(CMSampleBufferRef)sb fromConnection:(AVCaptureConnection *)c {
@@ -314,11 +315,11 @@ static MGVideoNoteRecorder *gRecorder;
     if (_path) [[NSFileManager defaultManager] removeItemAtPath:_path error:NULL];
     _path = [self newPath];
     MGVideoNoteWriter *w = [[MGVideoNoteWriter alloc] initWithPath:_path audio:_hasAudio];
-    if (!w) { [self showProblem:@"Не удалось начать запись"]; return; }
+    if (!w) { [self showProblem:MGL(@"Не удалось начать запись")]; return; }
     dispatch_sync(_q, ^{ self->_writer = w; });
     _state = MGVNRecording;
     _recStart = [NSDate date];
-    _record.title = @"Стоп";
+    _record.title = MGL(@"Стоп");
     _send.enabled = YES;
     _ring.recording = YES;
     _timer = [NSTimer scheduledTimerWithTimeInterval:0.05 target:self selector:@selector(tick:) userInfo:nil repeats:YES];
@@ -337,7 +338,7 @@ static MGVideoNoteRecorder *gRecorder;
     if (_state != MGVNRecording) return;
     [_timer invalidate]; _timer = nil;
     _state = MGVNDone;
-    _record.title = @"Переснять";
+    _record.title = MGL(@"Переснять");
     _record.enabled = NO;
     _send.enabled = NO;
     _ring.recording = NO;
@@ -355,15 +356,15 @@ static MGVideoNoteRecorder *gRecorder;
     _record.enabled = YES;
     if (!ok || _duration < 0.8) {
         _state = MGVNIdle;
-        _record.title = @"Запись";
+        _record.title = MGL(@"Запись");
         _ring.progress = 0;
         [_ring setNeedsDisplay:YES];
-        _time.stringValue = ok ? @"Слишком коротко — запишите ещё раз" : @"Ошибка записи — попробуйте ещё раз";
+        _time.stringValue = ok ? MGL(@"Слишком коротко — запишите ещё раз") : MGL(@"Ошибка записи — попробуйте ещё раз");
         _sendWhenDone = NO;
         return;
     }
     _send.enabled = YES;
-    _time.stringValue = [NSString stringWithFormat:@"Записано %d:%02d", (int)_duration / 60, (int)ceil(_duration) % 60];
+    _time.stringValue = [NSString stringWithFormat:MGL(@"Записано %d:%02d"), (int)_duration / 60, (int)ceil(_duration) % 60];
     if (_sendWhenDone) [self sendNote:nil];
 }
 

@@ -67,7 +67,8 @@ for f in SOURCES:
         build_srcs.append((bf, f))
 
 res_refs = []
-RES_BUNDLED = [("AppIcon.icns", "image.icns"), ("LoginLogo.png", "image.png"), ("LoginLogo@2x.png", "image.png")]
+RES_BUNDLED = [("AppIcon.icns", "image.icns"), ("LoginLogo.png", "image.png"), ("LoginLogo@2x.png", "image.png"),
+               ("en.lproj", "folder"), ("ru.lproj", "folder")]
 for f, ftype in [("Info.plist", "text.plist.xml")] + RES_BUNDLED:
     ref = uid("ref:" + f)
     add("PBXFileReference", ref, f,

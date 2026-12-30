@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>ru</string>
+	<string>en</string>
 	<key>CFBundleExecutable</key>
 	<string>MaveGram</string>
 	<key>CFBundleIconFile</key>
@@ -35,6 +35,6 @@
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Неофициальный клиент Telegram на основе TDLib.</string>
+	<string>Unofficial Telegram client based on TDLib.</string>
 </dict>
 </plist>

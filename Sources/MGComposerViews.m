@@ -3,6 +3,7 @@
 //
 
 #import "MGComposerViews.h"
+#import "MGUtil.h"
 #import "MGTheme.h"
 #import "MGCells.h"
 
@@ -25,7 +26,7 @@ static NSParagraphStyle *MGTruncLeft(void) {
         _close.image = [NSImage imageNamed:NSImageNameStopProgressFreestandingTemplate];
         [_close.cell setImageScaling:NSImageScaleProportionallyDown];
         _close.autoresizingMask = NSViewMinXMargin;
-        _close.toolTip = @"Не отвечать (Esc)";
+        _close.toolTip = MGL(@"Не отвечать (Esc)");
         _close.target = self; _close.action = @selector(closeClicked:);
         [self addSubview:_close];
     }
@@ -43,7 +44,7 @@ static NSParagraphStyle *MGTruncLeft(void) {
     [MGThemeAccent() setFill];
     [[NSBezierPath bezierPathWithRoundedRect:bar xRadius:1 yRadius:1] fill];
     CGFloat w = b.size.width - x - 10 - 40;
-    NSString *title = [NSString stringWithFormat:@"Ответ %@", self.name ?: @""];
+    NSString *title = [NSString stringWithFormat:MGL(@"Ответ %@"), self.name ?: @""];
     [title drawWithRect:NSMakeRect(x + 9, b.size.height - 18, w, 15) options:NSStringDrawingUsesLineFragmentOrigin
              attributes:@{NSFontAttributeName: [NSFont boldSystemFontOfSize:11], NSForegroundColorAttributeName: MGThemeAccent(),
                           NSParagraphStyleAttributeName: MGTruncLeft()}];

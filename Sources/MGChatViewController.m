@@ -54,7 +54,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
                   attributes:@{NSFontAttributeName: [NSFont boldSystemFontOfSize:13], NSParagraphStyleAttributeName: p,
                                NSForegroundColorAttributeName: [NSColor colorWithCalibratedWhite:0.15 alpha:1],
                                NSShadowAttributeName: emboss}];
-    BOOL online = [self.subtitle isEqualToString:@"в сети"] || [self.subtitle hasSuffix:@"…"];
+    BOOL online = [self.subtitle isEqualToString:MGL(@"в сети")] || [self.subtitle hasSuffix:@"…"];
     NSColor *sc = online ? [NSColor colorWithCalibratedRed:0.15 green:0.4 blue:0.75 alpha:1]
                          : [NSColor colorWithCalibratedWhite:0.38 alpha:1];
     [(self.subtitle ?: @"") drawWithRect:NSMakeRect(56, 26, b.size.width - 70, 16) options:NSStringDrawingUsesLineFragmentOrigin
@@ -151,7 +151,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     _header = [[MGHeaderView alloc] initWithFrame:NSMakeRect(0, H - 54, W, 54)];
     _header.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin;
     _header.target = self;
-    _header.toolTip = @"Сведения";
+    _header.toolTip = MGL(@"Сведения");
     [_view addSubview:_header];
 
     _inputBar = [[MGInputBarView alloc] initWithFrame:NSMakeRect(0, 0, W, _inputBarHeight)];
@@ -163,16 +163,16 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     attach.image = [NSImage imageNamed:NSImageNameAddTemplate];
     attach.imagePosition = NSImageOnly;
     attach.target = self; attach.action = @selector(attach:);
-    attach.toolTip = @"Отправить файл, фото или видеосообщение";
+    attach.toolTip = MGL(@"Отправить файл, фото или видеосообщение");
     _attachButton = attach;
     attach.autoresizingMask = NSViewMaxYMargin;
     [_inputBar addSubview:attach];
 
     NSButton *send = [[NSButton alloc] initWithFrame:NSMakeRect(W - 96, 13, 86, 25)];
     send.bezelStyle = NSTexturedRoundedBezelStyle;
-    send.title = @"Отправить";
+    send.title = MGL(@"Отправить");
     send.target = self; send.action = @selector(send:);
-    send.toolTip = @"Отправить (Return). Новая строка — ⌥Return";
+    send.toolTip = MGL(@"Отправить (Return). Новая строка — ⌥Return");
     _sendButton = send;
 
     // Вместо поля ввода там, где писать нельзя (каналы): одна кнопка по центру
@@ -197,7 +197,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     emoji.font = [NSFont systemFontOfSize:17];
     [emoji.cell setHighlightsBy:NSContentsCellMask];
     emoji.target = self; emoji.action = @selector(emoji:);
-    emoji.toolTip = @"Эмодзи и символы (⌃⌘Пробел)";
+    emoji.toolTip = MGL(@"Эмодзи и символы (⌃⌘Пробел)");
     emoji.autoresizingMask = NSViewMinXMargin | NSViewMinYMargin;
     [inset addSubview:emoji];
     _emojiButton = emoji;
@@ -211,7 +211,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     _inputScroll.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
     NSSize cs = [_inputScroll contentSize];
     _input = [[MGInputTextView alloc] initWithFrame:NSMakeRect(0, 0, cs.width, cs.height)];
-    _input.placeholder = @"Сообщение";
+    _input.placeholder = MGL(@"Сообщение");
     _input.font = [NSFont systemFontOfSize:13];
     _input.richText = NO;
     _input.importsGraphics = NO;
@@ -261,7 +261,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     _empty.bezeled = NO; _empty.drawsBackground = NO; _empty.editable = NO; _empty.selectable = NO;
     _empty.alignment = NSCenterTextAlignment;
     _empty.font = [NSFont boldSystemFontOfSize:13];
-    _empty.stringValue = @"Выберите чат, чтобы начать переписку";
+    _empty.stringValue = MGL(@"Выберите чат, чтобы начать переписку");
     _empty.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin | NSViewMaxYMargin;
     [_view addSubview:_empty];
 
@@ -279,7 +279,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     _mentionButton = [[MGJumpButton alloc] initWithFrame:NSMakeRect(W - 58, _inputBarHeight + 12, 40, 46)];
     _mentionButton.autoresizingMask = NSViewMinXMargin | NSViewMaxYMargin;
     _mentionButton.target = self; _mentionButton.action = @selector(jumpToMention:);
-    _mentionButton.toolTip = @"К непрочитанному упоминанию";
+    _mentionButton.toolTip = MGL(@"К непрочитанному упоминанию");
     _mentionButton.hidden = YES;
     [_view addSubview:_mentionButton];
 
@@ -352,7 +352,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
 - (void)reportSendError:(NSDictionary *)r {
     if (!MGIsError(r)) return;
     NSLog(@"sendMessage: %@", r);
-    NSAlert *a = [NSAlert alertWithMessageText:@"Не удалось отправить" defaultButton:@"OK" alternateButton:nil
+    NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Не удалось отправить") defaultButton:@"OK" alternateButton:nil
                                    otherButton:nil informativeTextWithFormat:@"%@", MGStr(r, @"message") ?: @""];
     if (_view.window) [a beginSheetModalForWindow:_view.window modalDelegate:nil didEndSelector:NULL contextInfo:NULL];
     else [a runModal];
@@ -571,7 +571,7 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
         }];
     }
     [_header setNeedsDisplay:YES];
-    _input.placeholder = (c.kind == MGChatKindChannel) ? @"Сообщение в канал" : @"Сообщение";
+    _input.placeholder = (c.kind == MGChatKindChannel) ? MGL(@"Сообщение в канал") : MGL(@"Сообщение");
     [_input setNeedsDisplay:YES];
     [self updateComposer:c];
 }
@@ -590,10 +590,10 @@ static const NSUInteger kMaxKeptMessages = 400;   // больше в памят�
     [self hideMentions];
     if (_inputBarHeight != 52) [self layoutForInputHeight:52];
     if ([store hasLeftChat:c]) {
-        _actionButton.title = c.kind == MGChatKindChannel ? @"Подписаться" : @"Вступить в группу";
+        _actionButton.title = c.kind == MGChatKindChannel ? MGL(@"Подписаться") : MGL(@"Вступить в группу");
         _actionButton.tag = 1;
     } else {
-        _actionButton.title = [store isChatMuted:c] ? @"Включить уведомления" : @"Выключить уведомления";
+        _actionButton.title = [store isChatMuted:c] ? MGL(@"Включить уведомления") : MGL(@"Выключить уведомления");
         _actionButton.tag = 2;
     }
     if ([_view.window firstResponder] == _input) [_view.window makeFirstResponder:_table];
@@ -830,7 +830,7 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
     NSString *oldSub = _header.subtitle;
     BOOL already = [[MGStore shared] localPathForFile:file] != nil;
     if (!already) {
-        _header.subtitle = [NSString stringWithFormat:@"загрузка видео %@…", MGFormatBytes(MGLong(file, @"size"))];
+        _header.subtitle = [NSString stringWithFormat:MGL(@"загрузка видео %@…"), MGFormatBytes(MGLong(file, @"size"))];
         [_header setNeedsDisplay:YES];
     }
     long long cid = _chatId;
@@ -865,7 +865,7 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
     NSString *oldSub = _header.subtitle;
     BOOL already = [[MGStore shared] localPathForFile:file] != nil;
     if (!already) {
-        _header.subtitle = [NSString stringWithFormat:@"загрузка файла %@…", MGFormatBytes(MGLong(file, @"size"))];
+        _header.subtitle = [NSString stringWithFormat:MGL(@"загрузка файла %@…"), MGFormatBytes(MGLong(file, @"size"))];
         [_header setNeedsDisplay:YES];
     }
     long long cid = _chatId;
@@ -898,23 +898,23 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
     if (!m) return menu;
     NSMenuItem *it;
     if (m.style != MGMessageStyleService && [[MGStore shared] canPostInChat:[[MGStore shared] chatWithId:_chatId]]) {
-        it = [menu addItemWithTitle:@"Ответить" action:@selector(replyMenu:) keyEquivalent:@""];
+        it = [menu addItemWithTitle:MGL(@"Ответить") action:@selector(replyMenu:) keyEquivalent:@""];
         it.target = self; it.representedObject = m;
         [menu addItem:[NSMenuItem separatorItem]];
     }
     if (m.plainText.length) {
-        it = [menu addItemWithTitle:@"Копировать текст" action:@selector(copyMessage:) keyEquivalent:@""];
+        it = [menu addItemWithTitle:MGL(@"Копировать текст") action:@selector(copyMessage:) keyEquivalent:@""];
         it.target = self; it.representedObject = m;
     }
     if (m.attachment || m.fullMediaFile) {
-        it = [menu addItemWithTitle:@"Открыть" action:@selector(openMessageFile:) keyEquivalent:@""];
+        it = [menu addItemWithTitle:MGL(@"Открыть") action:@selector(openMessageFile:) keyEquivalent:@""];
         it.target = self; it.representedObject = m;
-        it = [menu addItemWithTitle:@"Показать в Finder" action:@selector(revealMessageFile:) keyEquivalent:@""];
+        it = [menu addItemWithTitle:MGL(@"Показать в Finder") action:@selector(revealMessageFile:) keyEquivalent:@""];
         it.target = self; it.representedObject = m;
     }
     if (m.style != MGMessageStyleService) {
         [menu addItem:[NSMenuItem separatorItem]];
-        it = [menu addItemWithTitle:@"Удалить…" action:@selector(deleteMessage:) keyEquivalent:@""];
+        it = [menu addItemWithTitle:MGL(@"Удалить…") action:@selector(deleteMessage:) keyEquivalent:@""];
         it.target = self; it.representedObject = m;
     }
     return menu;
@@ -939,11 +939,11 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
 
 - (void)deleteMessage:(NSMenuItem *)sender {
     MGMessage *m = sender.representedObject;
-    NSAlert *a = [NSAlert alertWithMessageText:@"Удалить сообщение?"
-                                 defaultButton:@"Удалить у всех"
-                               alternateButton:@"Отмена"
-                                   otherButton:@"Удалить у меня"
-                     informativeTextWithFormat:@"Это действие нельзя отменить."];
+    NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Удалить сообщение?")
+                                 defaultButton:MGL(@"Удалить у всех")
+                               alternateButton:MGL(@"Отмена")
+                                   otherButton:MGL(@"Удалить у меня")
+                     informativeTextWithFormat:@"%@", MGL(@"Это действие нельзя отменить.")];
     NSInteger r = [a runModal];
     if (r == NSAlertAlternateReturn) return;
     BOOL revoke = (r == NSAlertDefaultReturn);
@@ -1016,7 +1016,7 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
     [[MGTDClient shared] send:req
                       handler:^(NSDictionary *r) {
         if (!MGIsError(r)) return;
-        NSAlert *a = [NSAlert alertWithMessageText:@"Не удалось отправить сообщение" defaultButton:@"OK" alternateButton:nil
+        NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Не удалось отправить сообщение") defaultButton:@"OK" alternateButton:nil
                                        otherButton:nil informativeTextWithFormat:@"%@", MGStr(r, @"message") ?: @""];
         [a runModal];
     }];
@@ -1030,8 +1030,8 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
 - (void)attach:(id)sender {
     if (!_chatId) return;
     NSMenu *m = [[NSMenu alloc] initWithTitle:@""];
-    [m addItemWithTitle:@"Файл или фото…" action:@selector(chooseFile:) keyEquivalent:@""].target = self;
-    [m addItemWithTitle:@"Видеосообщение…" action:@selector(recordVideoNote:) keyEquivalent:@""].target = self;
+    [m addItemWithTitle:MGL(@"Файл или фото…") action:@selector(chooseFile:) keyEquivalent:@""].target = self;
+    [m addItemWithTitle:MGL(@"Видеосообщение…") action:@selector(recordVideoNote:) keyEquivalent:@""].target = self;
     NSButton *b = sender;
     // Над кнопкой: панель ввода внизу окна, меню вниз ушло бы за его край
     CGFloat h = m.size.height;
@@ -1065,7 +1065,7 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
     NSOpenPanel *p = [NSOpenPanel openPanel];
     p.allowsMultipleSelection = YES;
     p.canChooseDirectories = NO;
-    p.prompt = @"Отправить";
+    p.prompt = MGL(@"Отправить");
     [p beginSheetModalForWindow:_view.window completionHandler:^(NSInteger result) {
         if (result != NSFileHandlingPanelOKButton) return;
         for (NSURL *u in p.URLs) [self sendFile:u.path];
@@ -1111,13 +1111,13 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
 
 - (NSString *)summaryOf:(MGMessage *)m {
     NSString *t = m.plainText.length ? m.plainText : nil;
-    if (!t && m.mediaIsRound) t = @"Видеосообщение";
-    if (!t && m.mediaIsSticker) t = @"Стикер";
-    if (!t && m.audioIsVoice) t = @"Голосовое сообщение";
-    if (!t && m.audioFile) t = m.audioTitle ?: @"Аудио";
-    if (!t && m.mediaIsVideo) t = @"Видео";
-    if (!t && m.mediaFile) t = @"Фото";
-    return t ?: @"Сообщение";
+    if (!t && m.mediaIsRound) t = MGL(@"Видеосообщение");
+    if (!t && m.mediaIsSticker) t = MGL(@"Стикер");
+    if (!t && m.audioIsVoice) t = MGL(@"Голосовое сообщение");
+    if (!t && m.audioFile) t = m.audioTitle ?: MGL(@"Аудио");
+    if (!t && m.mediaIsVideo) t = MGL(@"Видео");
+    if (!t && m.mediaFile) t = MGL(@"Фото");
+    return t ?: MGL(@"Сообщение");
 }
 
 - (void)setReplyTo:(MGMessage *)m {
@@ -1329,7 +1329,7 @@ static BOOL MGSameRun(MGMessage *a, MGMessage *b) {
         ins = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"@%@ ", username] attributes:plain];
     } else {
         // Без username — упоминание по имени, ссылкой на пользователя
-        NSString *name = [item[@"name"] length] ? item[@"name"] : @"пользователь";
+        NSString *name = [item[@"name"] length] ? item[@"name"] : MGL(@"пользователь");
         ins = [[NSMutableAttributedString alloc] initWithString:name attributes:
                @{NSFontAttributeName: [NSFont systemFontOfSize:13], NSForegroundColorAttributeName: MGThemeAccent(),
                  MGMentionUserAttribute: item[@"user_id"]}];

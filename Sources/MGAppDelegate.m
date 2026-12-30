@@ -42,8 +42,8 @@
 
     NSString *err = nil;
     if (![[MGTDClient shared] loadLibrary:&err]) {
-        NSAlert *a = [NSAlert alertWithMessageText:@"Не удалось загрузить TDLib" defaultButton:@"Выйти" alternateButton:nil
-                                       otherButton:nil informativeTextWithFormat:@"%@\n\nСоберите libtdjson.dylib скриптом scripts/build_tdlib.sh и положите её в MaveGram.app/Contents/Frameworks.", err];
+        NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Не удалось загрузить TDLib") defaultButton:MGL(@"Завершить") alternateButton:nil
+                                       otherButton:nil informativeTextWithFormat:MGL(@"%@\n\nСоберите libtdjson.dylib скриптом scripts/build_tdlib.sh и положите её в MaveGram.app/Contents/Frameworks."), err];
         [a runModal];
         [NSApp terminate:nil];
         return;
@@ -118,7 +118,7 @@ static NSImage *MGNotificationImage(NSDictionary *photo, NSString *title, long l
     NSUserNotification *note = [NSUserNotification new];
     note.title = chat.title ?: @"MaveGram";
     if (chat.kind == MGChatKindGroup) note.subtitle = MGSenderName(sender);
-    NSString *text = [d boolForKey:MGDefaultsNotifyPreview] ? MGContentSummary(MGDict(m, @"content")) : @"Новое сообщение";
+    NSString *text = [d boolForKey:MGDefaultsNotifyPreview] ? MGContentSummary(MGDict(m, @"content")) : MGL(@"Новое сообщение");
     note.informativeText = text.length > 200 ? [text substringToIndex:200] : text;
     note.userInfo = @{@"chat_id": @(chatId), @"message_id": @(MGLong(m, @"id"))};
     if ([d boolForKey:MGDefaultsNotifySound]) note.soundName = NSUserNotificationDefaultSoundName;
@@ -134,7 +134,7 @@ static NSImage *MGNotificationImage(NSDictionary *photo, NSString *title, long l
     }
     if ([note respondsToSelector:@selector(setHasReplyButton:)] && chat.kind != MGChatKindChannel) {
         note.hasReplyButton = YES;
-        note.responsePlaceholder = @"Ответить…";
+        note.responsePlaceholder = MGL(@"Ответить…");
     }
 
     // Одно уведомление на чат: старое убираем
@@ -150,8 +150,8 @@ static NSImage *MGNotificationImage(NSDictionary *photo, NSString *title, long l
 - (void)sendTestNotification:(id)sender {
     NSUserNotification *note = [NSUserNotification new];
     note.title = @"MaveGram";
-    note.subtitle = @"Проверка уведомлений";
-    note.informativeText = @"Так будут выглядеть уведомления о новых сообщениях.";
+    note.subtitle = MGL(@"Проверка уведомлений");
+    note.informativeText = MGL(@"Так будут выглядеть уведомления о новых сообщениях.");
     if ([[NSUserDefaults standardUserDefaults] boolForKey:MGDefaultsNotifySound]) note.soundName = NSUserNotificationDefaultSoundName;
     if ([note respondsToSelector:@selector(setContentImage:)])
         note.contentImage = MGNotificationImage(nil, @"Mave Gram", 7);
@@ -243,8 +243,8 @@ static NSImage *MGNotificationImage(NSDictionary *photo, NSString *title, long l
 }
 
 - (void)logOutAccount:(id)sender {
-    NSAlert *a = [NSAlert alertWithMessageText:@"Выйти из аккаунта?" defaultButton:@"Выйти" alternateButton:@"Отмена"
-                                   otherButton:nil informativeTextWithFormat:@"Локальная база сообщений на этом Mac будет удалена."];
+    NSAlert *a = [NSAlert alertWithMessageText:MGL(@"Выйти из аккаунта?") defaultButton:MGL(@"Выйти") alternateButton:MGL(@"Отмена")
+                                   otherButton:nil informativeTextWithFormat:@"%@", MGL(@"Локальная база сообщений на этом Mac будет удалена.")];
     if ([a runModal] == NSAlertDefaultReturn) [[MGStore shared] logOut];
 }
 
@@ -273,50 +273,50 @@ static NSMenuItem *MGItem(NSMenu *m, NSString *title, SEL action, NSString *key,
 
     // Приложение
     NSMenu *app = [[NSMenu alloc] initWithTitle:@"MaveGram"];
-    MGItem(app, @"О программе MaveGram", @selector(orderFrontStandardAboutPanel:), @"", 0);
+    MGItem(app, MGL(@"О программе MaveGram"), @selector(orderFrontStandardAboutPanel:), @"", 0);
     [app addItem:[NSMenuItem separatorItem]];
-    MGItem(app, @"Настройки…", @selector(showPreferences:), @",", 0).target = self;
+    MGItem(app, MGL(@"Настройки…"), @selector(showPreferences:), @",", 0).target = self;
     [app addItem:[NSMenuItem separatorItem]];
-    NSMenuItem *services = MGItem(app, @"Службы", nil, @"", 0);
-    NSMenu *servicesMenu = [[NSMenu alloc] initWithTitle:@"Службы"];
+    NSMenuItem *services = MGItem(app, MGL(@"Службы"), nil, @"", 0);
+    NSMenu *servicesMenu = [[NSMenu alloc] initWithTitle:MGL(@"Службы")];
     services.submenu = servicesMenu;
     [NSApp setServicesMenu:servicesMenu];
     [app addItem:[NSMenuItem separatorItem]];
-    MGItem(app, @"Скрыть MaveGram", @selector(hide:), @"h", 0);
-    MGItem(app, @"Скрыть остальные", @selector(hideOtherApplications:), @"h", NSCommandKeyMask | NSAlternateKeyMask);
-    MGItem(app, @"Показать все", @selector(unhideAllApplications:), @"", 0);
+    MGItem(app, MGL(@"Скрыть MaveGram"), @selector(hide:), @"h", 0);
+    MGItem(app, MGL(@"Скрыть остальные"), @selector(hideOtherApplications:), @"h", NSCommandKeyMask | NSAlternateKeyMask);
+    MGItem(app, MGL(@"Показать все"), @selector(unhideAllApplications:), @"", 0);
     [app addItem:[NSMenuItem separatorItem]];
-    MGItem(app, @"Выйти из аккаунта…", @selector(logOutAccount:), @"", 0).target = self;
+    MGItem(app, MGL(@"Выйти из аккаунта…"), @selector(logOutAccount:), @"", 0).target = self;
     [app addItem:[NSMenuItem separatorItem]];
-    MGItem(app, @"Завершить MaveGram", @selector(terminate:), @"q", 0);
+    MGItem(app, MGL(@"Завершить MaveGram"), @selector(terminate:), @"q", 0);
     [bar addItemWithTitle:@"" action:nil keyEquivalent:@""].submenu = app;
 
     // Файл
-    NSMenu *file = [[NSMenu alloc] initWithTitle:@"Файл"];
-    MGItem(file, @"Закрыть окно", @selector(performClose:), @"w", 0);
-    [bar addItemWithTitle:@"Файл" action:nil keyEquivalent:@""].submenu = file;
+    NSMenu *file = [[NSMenu alloc] initWithTitle:MGL(@"Файл")];
+    MGItem(file, MGL(@"Закрыть окно"), @selector(performClose:), @"w", 0);
+    [bar addItemWithTitle:MGL(@"Файл") action:nil keyEquivalent:@""].submenu = file;
 
     // Правка — без неё не работают ⌘C/⌘V в полях
-    NSMenu *edit = [[NSMenu alloc] initWithTitle:@"Правка"];
-    MGItem(edit, @"Отменить", @selector(undo:), @"z", 0);
-    MGItem(edit, @"Повторить", @selector(redo:), @"Z", 0);
+    NSMenu *edit = [[NSMenu alloc] initWithTitle:MGL(@"Правка")];
+    MGItem(edit, MGL(@"Отменить"), @selector(undo:), @"z", 0);
+    MGItem(edit, MGL(@"Повторить"), @selector(redo:), @"Z", 0);
     [edit addItem:[NSMenuItem separatorItem]];
-    MGItem(edit, @"Вырезать", @selector(cut:), @"x", 0);
-    MGItem(edit, @"Копировать", @selector(copy:), @"c", 0);
-    MGItem(edit, @"Вставить", @selector(paste:), @"v", 0);
-    MGItem(edit, @"Вставить без форматирования", @selector(pasteAsPlainText:), @"V", NSCommandKeyMask | NSAlternateKeyMask);
-    MGItem(edit, @"Удалить", @selector(delete:), @"", 0);
-    MGItem(edit, @"Выбрать все", @selector(selectAll:), @"a", 0);
+    MGItem(edit, MGL(@"Вырезать"), @selector(cut:), @"x", 0);
+    MGItem(edit, MGL(@"Копировать"), @selector(copy:), @"c", 0);
+    MGItem(edit, MGL(@"Вставить"), @selector(paste:), @"v", 0);
+    MGItem(edit, MGL(@"Вставить без форматирования"), @selector(pasteAsPlainText:), @"V", NSCommandKeyMask | NSAlternateKeyMask);
+    MGItem(edit, MGL(@"Удалить"), @selector(delete:), @"", 0);
+    MGItem(edit, MGL(@"Выбрать все"), @selector(selectAll:), @"a", 0);
     [edit addItem:[NSMenuItem separatorItem]];
-    MGItem(edit, @"Найти чат…", @selector(findChat:), @"f", 0).target = self;
+    MGItem(edit, MGL(@"Найти чат…"), @selector(findChat:), @"f", 0).target = self;
     [edit addItem:[NSMenuItem separatorItem]];
-    MGItem(edit, @"Специальные символы…", @selector(orderFrontCharacterPalette:), @" ", NSCommandKeyMask | NSControlKeyMask);
-    [bar addItemWithTitle:@"Правка" action:nil keyEquivalent:@""].submenu = edit;
+    MGItem(edit, MGL(@"Специальные символы…"), @selector(orderFrontCharacterPalette:), @" ", NSCommandKeyMask | NSControlKeyMask);
+    [bar addItemWithTitle:MGL(@"Правка") action:nil keyEquivalent:@""].submenu = edit;
 
     // Вид
-    NSMenu *view = [[NSMenu alloc] initWithTitle:@"Вид"];
-    NSMenuItem *themes = MGItem(view, @"Оформление чата", nil, @"", 0);
-    NSMenu *themesMenu = [[NSMenu alloc] initWithTitle:@"Оформление чата"];
+    NSMenu *view = [[NSMenu alloc] initWithTitle:MGL(@"Вид")];
+    NSMenuItem *themes = MGItem(view, MGL(@"Оформление чата"), nil, @"", 0);
+    NSMenu *themesMenu = [[NSMenu alloc] initWithTitle:MGL(@"Оформление чата")];
     NSArray *names = MGThemeNames();
     for (NSUInteger i = 0; i < names.count; i++) {
         NSMenuItem *it = MGItem(themesMenu, [names objectAtIndex:i], @selector(selectTheme:),
@@ -327,18 +327,18 @@ static NSMenuItem *MGItem(NSMenu *m, NSString *title, SEL action, NSString *key,
     }
     themes.submenu = themesMenu;
     [view addItem:[NSMenuItem separatorItem]];
-    MGItem(view, @"Включить полноэкранный режим", @selector(toggleFullScreen:), @"f", NSCommandKeyMask | NSControlKeyMask);
-    [bar addItemWithTitle:@"Вид" action:nil keyEquivalent:@""].submenu = view;
+    MGItem(view, MGL(@"Включить полноэкранный режим"), @selector(toggleFullScreen:), @"f", NSCommandKeyMask | NSControlKeyMask);
+    [bar addItemWithTitle:MGL(@"Вид") action:nil keyEquivalent:@""].submenu = view;
 
     // Окно
-    NSMenu *win = [[NSMenu alloc] initWithTitle:@"Окно"];
-    MGItem(win, @"Свернуть", @selector(performMiniaturize:), @"m", 0);
-    MGItem(win, @"Изменить масштаб", @selector(performZoom:), @"", 0);
+    NSMenu *win = [[NSMenu alloc] initWithTitle:MGL(@"Окно")];
+    MGItem(win, MGL(@"Свернуть"), @selector(performMiniaturize:), @"m", 0);
+    MGItem(win, MGL(@"Изменить масштаб"), @selector(performZoom:), @"", 0);
     [win addItem:[NSMenuItem separatorItem]];
     MGItem(win, @"MaveGram", @selector(showMainWindow:), @"0", 0).target = self;
     [win addItem:[NSMenuItem separatorItem]];
-    MGItem(win, @"Все окна — на передний план", @selector(arrangeInFront:), @"", 0);
-    [bar addItemWithTitle:@"Окно" action:nil keyEquivalent:@""].submenu = win;
+    MGItem(win, MGL(@"Все окна — на передний план"), @selector(arrangeInFront:), @"", 0);
+    [bar addItemWithTitle:MGL(@"Окно") action:nil keyEquivalent:@""].submenu = win;
     [NSApp setWindowsMenu:win];
 
     [NSApp setMainMenu:bar];

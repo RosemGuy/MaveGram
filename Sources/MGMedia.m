@@ -276,7 +276,7 @@ NSArray *MGDecodeWaveform(NSString *base64) {
     [self windowWillClose:nil];
     NSURL *url = [NSURL fileURLWithPath:path];
     NSWindow *w = self.window;
-    w.title = title.length ? title : @"Видео";
+    w.title = title.length ? title : MGL(@"Видео");
 
     // Размер окна — по видео, но не больше 3/4 экрана
     NSRect vis = [[NSScreen mainScreen] visibleFrame];

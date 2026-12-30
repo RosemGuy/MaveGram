@@ -3,6 +3,7 @@
 //
 
 #import "MGTDClient.h"
+#import "MGUtil.h"
 #include <dlfcn.h>
 
 typedef int (*td_create_client_id_fn)(void);
@@ -60,7 +61,7 @@ static td_execute_fn p_execute;
         [log appendFormat:@"%@: %s\n", path, e ? e : "?"];
     }
     if (!h) {
-        if (errorText) *errorText = log.length ? log : @"libtdjson.dylib не найдена в Contents/Frameworks.";
+        if (errorText) *errorText = log.length ? log : MGL(@"libtdjson.dylib не найдена в Contents/Frameworks.");
         return NO;
     }
     p_create = (td_create_client_id_fn)dlsym(h, "td_create_client_id");
@@ -69,7 +70,7 @@ static td_execute_fn p_execute;
     p_execute = (td_execute_fn)dlsym(h, "td_execute");
     if (!p_create || !p_send || !p_receive || !p_execute) {
         p_send = NULL;
-        if (errorText) *errorText = @"В libtdjson.dylib нет нужных функций (нужен TDLib 1.7+).";
+        if (errorText) *errorText = MGL(@"В libtdjson.dylib нет нужных функций (нужен TDLib 1.7+).");
         return NO;
     }
     return YES;

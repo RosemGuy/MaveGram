@@ -3,6 +3,7 @@
 //
 
 #import "MGTheme.h"
+#import "MGUtil.h"
 
 NSString *const MGThemeChangedNotification = @"MGThemeChanged";
 NSString *const MGTextRoleAttribute = @"MGTextRole";
@@ -62,7 +63,7 @@ static NSColor *C(const CGFloat c[3]) {
 
 NSArray *MGThemeNames(void) {
     NSMutableArray *a = [NSMutableArray array];
-    for (NSInteger i = 0; i < kPaletteCount; i++) [a addObject:kPalettes[i].name];
+    for (NSInteger i = 0; i < kPaletteCount; i++) [a addObject:MGL(kPalettes[i].name)];
     return a;
 }
 

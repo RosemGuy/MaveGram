@@ -148,7 +148,7 @@ static NSString *MGApiHash(void) {
         if (MGIsError(r)) {
             NSLog(@"setTdlibParameters: %@", r);
             [NC postNotificationName:MGAuthStateChangedNotification object:self
-                            userInfo:@{@"state": self.authState ?: @{}, @"error": MGStr(r, @"message") ?: @"Ошибка"}];
+                            userInfo:@{@"state": self.authState ?: @{}, @"error": MGStr(r, @"message") ?: MGL(@"Ошибка")}];
             return;
         }
         [self applyOptions];
@@ -332,8 +332,8 @@ static NSString *MGApiHash(void) {
             MGUser *u = [self userWithId:chat.privateUserId];
             return u ? [u statusText] : @"";
         }
-        case MGChatKindGroup: return @"группа";
-        case MGChatKindChannel: return @"канал";
+        case MGChatKindGroup: return MGL(@"группа");
+        case MGChatKindChannel: return MGL(@"канал");
     }
     return @"";
 }
@@ -475,7 +475,7 @@ static NSDictionary *MGListForKey(NSString *key) {
     if (chat.lastText.length > 160) chat.lastText = [chat.lastText substringToIndex:160];  // в списке длиннее не видно
     chat.lastDate = MGInt(m, @"date");
     chat.lastOutgoing = MGBool(m, @"is_outgoing");
-    if (chat.lastOutgoing && chat.kind != MGChatKindChannel) chat.lastSender = @"Вы";
+    if (chat.lastOutgoing && chat.kind != MGChatKindChannel) chat.lastSender = MGL(@"Вы");
     else if (chat.kind == MGChatKindGroup) {
         NSDictionary *s = MGDict(m, @"sender_id");
         if ([MGType(s) isEqualToString:@"messageSenderUser"]) chat.lastSender = [self userWithId:MGLong(s, @"user_id")].firstName;
@@ -534,7 +534,7 @@ static NSDictionary *MGListForKey(NSString *key) {
         NSMutableArray *folders = [NSMutableArray array];
         for (NSDictionary *f in MGArray(u, @"chat_folders")) {
             // 1.8.72: name.text.text; старые версии: title
-            NSString *title = MGStr(MGDict(MGDict(f, @"name"), @"text"), @"text") ?: MGStr(f, @"title") ?: @"Папка";
+            NSString *title = MGStr(MGDict(MGDict(f, @"name"), @"text"), @"text") ?: MGStr(f, @"title") ?: MGL(@"Папка");
             [folders addObject:@{@"id": @(MGInt(f, @"id")), @"title": title}];
         }
         _chatFolders = folders;
@@ -566,7 +566,7 @@ static NSDictionary *MGListForKey(NSString *key) {
         if ([tt isEqualToString:@"chatTypeSupergroup"]) chat.supergroupId = MGLong(type, @"supergroup_id");
         if ([tt isEqualToString:@"chatTypeBasicGroup"]) chat.basicGroupId = MGLong(type, @"basic_group_id");
         chat.permissions = MGDict(jc, @"permissions");
-        chat.title = (chat.privateUserId && chat.privateUserId == _myUserId) ? @"Избранное" : MGStr(jc, @"title");
+        chat.title = (chat.privateUserId && chat.privateUserId == _myUserId) ? MGL(@"Избранное") : MGStr(jc, @"title");
         chat.photoSmall = MGDict(MGDict(jc, @"photo"), @"small");
         chat.unreadCount = MGInt(jc, @"unread_count");
         chat.mentionCount = MGInt(jc, @"unread_mention_count");
@@ -586,7 +586,7 @@ static NSDictionary *MGListForKey(NSString *key) {
 
     if ([t isEqualToString:@"updateChatTitle"]) {
         if (!chat) return;
-        chat.title = (chat.privateUserId && chat.privateUserId == _myUserId) ? @"Избранное" : MGStr(u, @"title");
+        chat.title = (chat.privateUserId && chat.privateUserId == _myUserId) ? MGL(@"Избранное") : MGStr(u, @"title");
         [self chatChanged:chat];
     } else if ([t isEqualToString:@"updateChatPhoto"]) {
         chat.photoSmall = MGDict(MGDict(u, @"photo"), @"small");
@@ -652,15 +652,15 @@ static NSDictionary *MGListForKey(NSString *key) {
         if ([MGStr(u, @"name") isEqualToString:@"my_id"]) {
             _myUserId = MGLong(MGDict(u, @"value"), @"value");
             for (MGChat *c in [_chats objectEnumerator]) {
-                if (c.privateUserId == _myUserId && c.kind == MGChatKindPrivate) c.title = @"Избранное";
+                if (c.privateUserId == _myUserId && c.kind == MGChatKindPrivate) c.title = MGL(@"Избранное");
             }
         }
     } else if ([t isEqualToString:@"updateConnectionState"]) {
         NSString *st = MGType(MGDict(u, @"state"));
-        if ([st isEqualToString:@"connectionStateWaitingForNetwork"]) _connectionState = @"Ожидание сети…";
-        else if ([st isEqualToString:@"connectionStateConnectingToProxy"]) _connectionState = @"Подключение к прокси…";
-        else if ([st isEqualToString:@"connectionStateConnecting"]) _connectionState = @"Соединение…";
-        else if ([st isEqualToString:@"connectionStateUpdating"]) _connectionState = @"Обновление…";
+        if ([st isEqualToString:@"connectionStateWaitingForNetwork"]) _connectionState = MGL(@"Ожидание сети…");
+        else if ([st isEqualToString:@"connectionStateConnectingToProxy"]) _connectionState = MGL(@"Подключение к прокси…");
+        else if ([st isEqualToString:@"connectionStateConnecting"]) _connectionState = MGL(@"Соединение…");
+        else if ([st isEqualToString:@"connectionStateUpdating"]) _connectionState = MGL(@"Обновление…");
         else _connectionState = nil;
         [NC postNotificationName:MGConnectionChangedNotification object:self];
     } else if ([t isEqualToString:@"updateAuthorizationState"]) {
@@ -673,13 +673,13 @@ static NSDictionary *MGListForKey(NSString *key) {
     if ([at isEqualToString:@"chatActionCancel"]) {
         [_actions removeObjectForKey:@(chatId)];
     } else {
-        NSString *text = @"что-то делает…";
-        if ([at isEqualToString:@"chatActionTyping"]) text = @"печатает…";
-        else if ([at hasPrefix:@"chatActionRecordingVoice"]) text = @"записывает аудио…";
-        else if ([at hasPrefix:@"chatActionRecordingVideo"]) text = @"записывает видео…";
-        else if ([at hasPrefix:@"chatActionUploadingPhoto"]) text = @"отправляет фото…";
-        else if ([at hasPrefix:@"chatActionUploading"]) text = @"отправляет файл…";
-        else if ([at hasPrefix:@"chatActionChoosingSticker"]) text = @"выбирает стикер…";
+        NSString *text = MGL(@"что-то делает…");
+        if ([at isEqualToString:@"chatActionTyping"]) text = MGL(@"печатает…");
+        else if ([at hasPrefix:@"chatActionRecordingVoice"]) text = MGL(@"записывает аудио…");
+        else if ([at hasPrefix:@"chatActionRecordingVideo"]) text = MGL(@"записывает видео…");
+        else if ([at hasPrefix:@"chatActionUploadingPhoto"]) text = MGL(@"отправляет фото…");
+        else if ([at hasPrefix:@"chatActionUploading"]) text = MGL(@"отправляет файл…");
+        else if ([at hasPrefix:@"chatActionChoosingSticker"]) text = MGL(@"выбирает стикер…");
         MGChat *chat = [self chatWithId:chatId];
         NSDictionary *sender = MGDict(u, @"sender_id");
         if (chat.kind == MGChatKindGroup && [MGType(sender) isEqualToString:@"messageSenderUser"]) {

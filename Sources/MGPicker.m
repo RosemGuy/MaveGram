@@ -16,19 +16,19 @@ static NSArray *MGEmojiCategories(void) {
     static NSArray *cats;
     if (cats) return cats;
     NSArray *raw = @[
-        @[@"😀", @"Смайлы и люди",
+        @[@"😀", MGL(@"Смайлы и люди"),
           @"😀 😄 😃 😊 ☺ 😉 😍 😘 😚 😗 😙 😜 😝 😛 😳 😁 😔 😌 😒 😞 😣 😢 😂 😭 😪 😥 😰 😅 😓 😩 😫 😨 😱 😠 😡 😤 😖 😆 😋 😷 😎 😴 😵 😲 😟 😦 😧 😈 👿 😮 😬 😐 😕 😯 😶 😇 😏 😑 😺 😸 😻 😽 😼 🙀 😿 😹 😾 🙈 🙉 🙊 💀 👽 💩 👹 👺 👶 👦 👧 👨 👩 👴 👵 👱 👲 👳 👮 👷 💂 👼 👸 👰 🙆 🙅 💁 🙋 💆 💇 🙎 🙍 🙇 🚶 🏃 💃 👫 👪 👬 👭 💏 💑 👯 👍 👎 👌 👊 ✊ ✌ 👋 ✋ 👐 👆 👇 👉 👈 🙌 🙏 ☝ 👏 💪 💅 👂 👀 👃 👅 👄 💋 👣 🎩 👑 👒 👟 👞 👡 👠 👢 👕 👔 👚 👗 👖 👘 👙 💼 👜 👝 👛 👓 🎀 🌂 💄 💍 💎"],
-        @[@"❤", @"Сердца и символы",
+        @[@"❤", MGL(@"Сердца и символы"),
           @"❤ 💛 💙 💜 💚 💔 💕 💞 💓 💗 💖 💘 💝 💟 💌 💯 🔥 ✨ 🌟 💫 💥 💢 💦 💧 💤 💨 💬 💭 ⭕ ❌ ⛔ 🚫 ❗ ❓ ‼ ⁉ ⚠ ♻ ✅ ❎ ✔ ☑ 🔞 📵 🚭 💲 💱 © ® ™ 🆗 🆒 🆕 🆓 🆙 🆘 ⬆ ⬇ ⬅ ➡ ↗ ↖ ↘ ↙ ↔ ↕ 🔄 ◀ ▶ 🔼 🔽 ↩ ↪ ⏪ ⏩ ⏫ ⏬ 🔀 🔁 🔂 ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ 🔯 🔴 🔵 ⚫ ⚪ 🔶 🔷 🔸 🔹 🔺 🔻 ⬛ ⬜ ◼ ◻ ▪ ▫ 🔘 🔲 🔳"],
-        @[@"🐻", @"Животные и природа",
+        @[@"🐻", MGL(@"Животные и природа"),
           @"🐶 🐺 🐱 🐭 🐹 🐰 🐸 🐯 🐨 🐻 🐷 🐽 🐮 🐗 🐵 🐒 🐴 🐑 🐘 🐼 🐧 🐦 🐤 🐥 🐣 🐔 🐍 🐢 🐛 🐝 🐜 🐞 🐌 🐙 🐚 🐠 🐟 🐬 🐳 🐋 🐄 🐏 🐀 🐃 🐅 🐇 🐉 🐎 🐐 🐓 🐕 🐖 🐁 🐂 🐲 🐡 🐊 🐫 🐪 🐆 🐈 🐩 🐾 💐 🌸 🌷 🍀 🌹 🌻 🌺 🍁 🍃 🍂 🌿 🌾 🍄 🌵 🌴 🌲 🌳 🌰 🌱 🌼 🌞 🌝 🌚 🌑 🌓 🌕 🌗 🌙 🌍 🌏 🌋 🌌 🌠 ⭐ ☀ ⛅ ☁ ⚡ ☔ ❄ ⛄ 🌀 🌁 🌈 🌊"],
-        @[@"🍔", @"Еда и напитки",
+        @[@"🍔", MGL(@"Еда и напитки"),
           @"🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🍍 🍅 🍆 🌽 🍠 🍞 🍳 🍗 🍖 🍔 🍟 🍕 🍝 🍛 🍤 🍱 🍣 🍥 🍙 🍘 🍚 🍜 🍲 🍢 🍡 🍩 🍮 🍦 🍨 🍧 🎂 🍰 🍪 🍫 🍬 🍭 🍯 🍼 ☕ 🍵 🍶 🍺 🍻 🍸 🍹 🍷 🍴"],
-        @[@"⚽", @"Занятия и праздники",
+        @[@"⚽", MGL(@"Занятия и праздники"),
           @"⚽ ⚾ 🏀 🏈 🏉 🎾 🎱 🎳 ⛳ 🚴 🚵 🏁 🏇 🏆 🎿 🏂 🏊 🏄 🎣 🎯 🎮 🎲 🎷 🎸 🎺 🎻 🎹 🎼 🎵 🎶 🎤 🎧 🎬 🎨 🎭 🎪 🎫 🎴 🀄 🃏 🎰 🎁 🎉 🎊 🎈 🎄 🎅 🎃 👻 🎆 🎇 🎍 🎎 🎏 🎐 🎑 🎋 🎌 🎒 🎓"],
-        @[@"🚗", @"Путешествия и места",
+        @[@"🚗", MGL(@"Путешествия и места"),
           @"🚗 🚕 🚙 🚌 🚎 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🚲 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚝 🚄 🚅 🚈 🚞 🚂 🚆 🚇 🚊 🚉 🚁 ✈ 💺 🚀 ⛵ 🚤 🚣 🚢 ⚓ ⛽ 🚧 🚦 🚥 🚏 🏠 🏡 🏫 🏢 🏣 🏥 🏦 🏪 🏩 🏨 💒 ⛪ 🏬 🏤 🌇 🌆 🏯 🏰 ⛺ 🏭 🗼 🗾 🗻 🌄 🌅 🌃 🗽 🌉 🎠 🎡 ⛲ 🎢 🗿 📍 🚩"],
-        @[@"💡", @"Предметы",
+        @[@"💡", MGL(@"Предметы"),
           @"⌚ 📱 📲 💻 📷 📹 🎥 📺 📻 ☎ 📞 📟 📠 💽 💾 💿 📀 📼 🔋 🔌 💡 🔦 💸 💵 💴 💶 💷 💰 💳 🔧 🔨 🔩 🔪 🔫 💣 🔮 💊 💉 🔬 🔭 🚪 🚽 🚿 🛀 🛁 🔑 🔒 🔓 🔐 📦 📫 📪 📬 📭 📮 📜 📃 📄 📑 📊 📈 📉 📅 📆 📇 📋 📁 📂 ✂ 📌 📎 ✒ ✏ 📏 📐 📕 📗 📘 📙 📓 📔 📒 📚 📖 🔖 🔍 🔎 ✉ 📧 📨 📩 📤 📥 🔔 🔕 📢 📣 ⏰ ⏳ ⌛"],
     ];
     NSMutableArray *out = [NSMutableArray array];
@@ -240,8 +240,8 @@ static NSTimeInterval gStickersLoadedAt;
 
     _mode = [[NSSegmentedControl alloc] initWithFrame:NSMakeRect(88, 326, 180, 24)];
     _mode.segmentCount = 2;
-    [_mode setLabel:@"Эмодзи" forSegment:0];
-    [_mode setLabel:@"Стикеры" forSegment:1];
+    [_mode setLabel:MGL(@"Эмодзи") forSegment:0];
+    [_mode setLabel:MGL(@"Стикеры") forSegment:1];
     [_mode setWidth:88 forSegment:0];
     [_mode setWidth:88 forSegment:1];
     _mode.selectedSegment = 0;
@@ -278,7 +278,7 @@ static NSTimeInterval gStickersLoadedAt;
         [_cats setWidth:38 forSegment:i + 1];
         [[_cats cell] setToolTip:[[cats objectAtIndex:i] objectForKey:@"title"] forSegment:i + 1];
     }
-    [[_cats cell] setToolTip:@"Недавние" forSegment:0];
+    [[_cats cell] setToolTip:MGL(@"Недавние") forSegment:0];
     _cats.target = self; _cats.action = @selector(categoryClicked:);
     [v addSubview:_cats];
 
@@ -307,7 +307,7 @@ static NSTimeInterval gStickersLoadedAt;
 
 - (void)showEmoji {
     _grid.kind = MGGridEmoji;
-    NSMutableArray *sections = [NSMutableArray arrayWithObject:@{@"title": @"Недавние", @"items": [self recentEmoji]}];
+    NSMutableArray *sections = [NSMutableArray arrayWithObject:@{@"title": MGL(@"Недавние"), @"items": [self recentEmoji]}];
     [sections addObjectsFromArray:MGEmojiCategories()];
     _grid.sections = sections;
     _cats.hidden = NO;
@@ -337,7 +337,7 @@ static NSTimeInterval gStickersLoadedAt;
     _grid.kind = MGGridStickers;
     _cats.hidden = YES;
     _note.hidden = NO;
-    _note.stringValue = [MGImageCache canDecodeWebP] ? @"" : @"Картинки стикеров недоступны — нет декодера WebP";
+    _note.stringValue = [MGImageCache canDecodeWebP] ? @"" : MGL(@"Картинки стикеров недоступны — нет декодера WebP");
     _grid.sections = [gStickerSections copy] ?: @[];
     [_grid scrollPoint:NSZeroPoint];
     if (!gStickerSections || [NSDate timeIntervalSinceReferenceDate] - gStickersLoadedAt > 600) [self loadStickers];
@@ -350,12 +350,12 @@ static NSTimeInterval gStickersLoadedAt;
 - (void)loadStickers {
     if (_loadingStickers) return;
     _loadingStickers = YES;
-    if (_mode.selectedSegment == 1 && !gStickerSections.count) _note.stringValue = @"Загрузка стикеров…";
+    if (_mode.selectedSegment == 1 && !gStickerSections.count) _note.stringValue = MGL(@"Загрузка стикеров…");
     NSMutableArray *sections = [NSMutableArray array];
     MGTDClient *td = [MGTDClient shared];
     [td send:@{@"@type": @"getRecentStickers", @"is_attached": @NO} handler:^(NSDictionary *r) {
         NSArray *recent = MGArray(r, @"stickers");
-        if (recent.count) [sections addObject:@{@"title": @"Недавние", @"items": [recent subarrayWithRange:NSMakeRange(0, MIN(recent.count, 20))]}];
+        if (recent.count) [sections addObject:@{@"title": MGL(@"Недавние"), @"items": [recent subarrayWithRange:NSMakeRange(0, MIN(recent.count, 20))]}];
         [td send:@{@"@type": @"getInstalledStickerSets", @"sticker_type": @{@"@type": @"stickerTypeRegular"}}
          handler:^(NSDictionary *sets) {
             NSArray *infos = MGArray(sets, @"sets");
@@ -373,8 +373,8 @@ static NSTimeInterval gStickersLoadedAt;
         gStickersLoadedAt = [NSDate timeIntervalSinceReferenceDate];
         _loadingStickers = NO;
         if (_mode.selectedSegment == 1) {
-            _note.stringValue = !sections.count ? @"Нет установленных стикеров"
-                              : ([MGImageCache canDecodeWebP] ? @"" : @"Картинки стикеров недоступны — нет декодера WebP");
+            _note.stringValue = !sections.count ? MGL(@"Нет установленных стикеров")
+                              : ([MGImageCache canDecodeWebP] ? @"" : MGL(@"Картинки стикеров недоступны — нет декодера WebP"));
         }
         [self stickersUpdated];
         return;

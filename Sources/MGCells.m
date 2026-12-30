@@ -209,9 +209,9 @@ static NSDictionary *MGReplyTextAttrs(BOOL outgoing) {
              NSParagraphStyleAttributeName: MGTruncatingStyle(NSLeftTextAlignment)};
 }
 
-static NSString *MGReplyName(MGMessage *m) { return m.replyName ?: @"Ответ"; }
+static NSString *MGReplyName(MGMessage *m) { return m.replyName ?: MGL(@"Ответ"); }
 static NSString *MGReplyText(MGMessage *m) {
-    NSString *t = m.replyPreview ?: (m.replyResolving ? @"Загрузка…" : @"Сообщение удалено");
+    NSString *t = m.replyPreview ?: (m.replyResolving ? MGL(@"Загрузка…") : MGL(@"Сообщение удалено"));
     return [[t componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]] componentsJoinedByString:@" "];
 }
 
@@ -221,7 +221,7 @@ static NSDictionary *MGTimeAttrs(BOOL outgoing) {
 
 static NSString *MGTimeString(MGMessage *m, BOOL read) {
     NSMutableString *s = [NSMutableString string];
-    if (m.editDate > 0) [s appendString:@"изм. "];
+    if (m.editDate > 0) [s appendString:MGL(@"изм. ")];
     [s appendString:MGFormatTime(m.date)];
     if (m.outgoing) {
         if (m.failed) [s appendString:@" ⚠︎"];
@@ -714,7 +714,7 @@ static NSString *MGTimeString(MGMessage *m, BOOL read) {
     if (!extra.numberOfItems) return base;
     NSMenu *menu = [[NSMenu alloc] initWithTitle:@""];
     if (self.selectedRange.length) {
-        [menu addItemWithTitle:@"Копировать" action:@selector(copy:) keyEquivalent:@""];
+        [menu addItemWithTitle:MGL(@"Копировать") action:@selector(copy:) keyEquivalent:@""];
         [menu addItem:[NSMenuItem separatorItem]];
     }
     for (NSMenuItem *it in [extra.itemArray copy]) {
