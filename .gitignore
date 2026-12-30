@@ -1,0 +1,9 @@
+/build/
+/vendor/build/
+/vendor/out/
+/Sources/MGApiKeys.h
+/MaveGram-*.zip
+.DS_Store
+*~
+*.kra
+xcuserdata/

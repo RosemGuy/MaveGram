@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		32BE9796117E463A90C01229 /* TDLib */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AE702721F94A91A1BD699068 /* Build configuration list for PBXAggregateTarget "TDLib" */;
+			buildPhases = (
+				E95ED45866D496E0D70E364B /* Build TDLib */,
+			);
+			dependencies = (
+			);
+			name = TDLib;
+			productName = TDLib;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		00BF9FAB037C43D0C660CFDD /* MGVideoNote.m in Sources */ = {isa = PBXBuildFile; fileRef = B080805DB85BA83351C6CF28 /* MGVideoNote.m */; };
+		4A6C1E74BB125826C2728C23 /* LoginLogo.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FC91A19811AD77DCA944748 /* LoginLogo.png */; };
+		5BF67695F97FAA7348AF516D /* MGModels.m in Sources */ = {isa = PBXBuildFile; fileRef = 491CA106214A83EFAFAABC51 /* MGModels.m */; };
+		5D376031809387064C74E080 /* MGStore.m in Sources */ = {isa = PBXBuildFile; fileRef = C81390734ADE7AA9E44E3E1C /* MGStore.m */; };
+		7B56443CDE09E92E4957C72D /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF9C362CFA4D4C08278C5960 /* Cocoa.framework */; };
+		8077DCC154DCF69F6E2B86F6 /* MGMedia.m in Sources */ = {isa = PBXBuildFile; fileRef = 387E398A1A54DDF8D03061CD /* MGMedia.m */; };
+		846286EDBBD61603FD42E34B /* MGProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = DE394B9C3E41D643DCA0572E /* MGProfile.m */; };
+		8F9C9237EA63FA4CE2E4C93F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 28DB7F9DA1F6C29C68C46CB3 /* main.m */; };
+		91DBB2F1227A512E5D0B6226 /* MGTDClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 65D49A05E7E0AE88653BA34C /* MGTDClient.m */; };
+		98A9A4AC6FDEFCD691F29364 /* MGAuthWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = DC4DC5B584C866C3CF680FE5 /* MGAuthWindowController.m */; };
+		9B6BC247A641B4137C41A64C /* MGPicker.m in Sources */ = {isa = PBXBuildFile; fileRef = E1128EAA85DF00322C4E49D6 /* MGPicker.m */; };
+		9CAD591E630FE1BAD18D4F25 /* MGImageCache.m in Sources */ = {isa = PBXBuildFile; fileRef = D3745C8D66EE63CF16474F57 /* MGImageCache.m */; };
+		9DDF2431F1F371F88E5AD80C /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02937F65F3A56FFBCED93159 /* CoreMedia.framework */; };
+		A547CD68EEC070BD338D96E9 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7E868BF5AB02124D1435DBD9 /* QuartzCore.framework */; };
+		AA4C0F6D7E775DCC829FF7AA /* MGCells.m in Sources */ = {isa = PBXBuildFile; fileRef = FB975DA1E259D71DCF057543 /* MGCells.m */; };
+		B1F3D4E85131FF121DEAF07D /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9941DBC595597B048AFE7BA3 /* AVFoundation.framework */; };
+		B9CFEA1EAD06D78834DB47DC /* MGTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 87CEA1D0E2863512DB5010DD /* MGTheme.m */; };
+		BC4FE05222B0811CDF636FC2 /* MGChatViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 6E4817EE7D8C7BE1DCE23F3D /* MGChatViewController.m */; };
+		C818F0BC5F51F7EDE3D2CFD7 /* LoginLogo@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 16F8776F468C33887B59902C /* "LoginLogo@2x.png" */; };
+		C822D1A1B60AB5F2537EAB17 /* ApplicationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29E13603879DC21311FDB787 /* ApplicationServices.framework */; };
+		CCBDBFF4180A80E009120499 /* MGMainWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C5D78950FE678A66E9742378 /* MGMainWindowController.m */; };
+		CF292CEF8C8A97D79E3CD486 /* MGComposerViews.m in Sources */ = {isa = PBXBuildFile; fileRef = 5D30DF5D3F5F025D4B54D3FF /* MGComposerViews.m */; };
+		D28DD456AD806A4E4BD919AF /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 64CD461C860842CCBC02108B /* AppIcon.icns */; };
+		E861211F73400578079441FD /* MGPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9E745776FAF49DB3C3629CDB /* MGPrefsWindowController.m */; };
+		E86C4F598BB64A3F6C3486A5 /* MGUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 5B9335F0551E48E510B16537 /* MGUtil.m */; };
+		F3395C6A6A64E90D03A8B60D /* MGAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CA2DA4B4811172AB7D9A4497 /* MGAppDelegate.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02937F65F3A56FFBCED93159 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		15F3D94A8880C3BAF3B99913 /* bundle_dylibs.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = bundle_dylibs.sh; sourceTree = "<group>"; };
+		16E4B2C0B787149281178410 /* MGImageCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGImageCache.h; sourceTree = "<group>"; };
+		16F8776F468C33887B59902C /* LoginLogo@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LoginLogo@2x.png"; sourceTree = "<group>"; };
+		1FC91A19811AD77DCA944748 /* LoginLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LoginLogo.png; sourceTree = "<group>"; };
+		250D4E293F1D752E2EA74B40 /* MGModels.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGModels.h; sourceTree = "<group>"; };
+		28DB7F9DA1F6C29C68C46CB3 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		29E13603879DC21311FDB787 /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
+		2C6E76C4C3D0BBAEC154E034 /* MGComposerViews.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGComposerViews.h; sourceTree = "<group>"; };
+		387E398A1A54DDF8D03061CD /* MGMedia.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGMedia.m; sourceTree = "<group>"; };
+		4683B3DD1ABD0147C4659C6C /* make_icon.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = make_icon.py; sourceTree = "<group>"; };
+		48ADC27C24072974F566C6A9 /* build_tdlib.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build_tdlib.sh; sourceTree = "<group>"; };
+		491CA106214A83EFAFAABC51 /* MGModels.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGModels.m; sourceTree = "<group>"; };
+		50F3E922CC615D50317179BE /* MGTDClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGTDClient.h; sourceTree = "<group>"; };
+		55E5CDB3A324DA13CE36A1B5 /* MGStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGStore.h; sourceTree = "<group>"; };
+		5B9335F0551E48E510B16537 /* MGUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGUtil.m; sourceTree = "<group>"; };
+		5D30DF5D3F5F025D4B54D3FF /* MGComposerViews.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGComposerViews.m; sourceTree = "<group>"; };
+		5E806262BCE9BB4C3A42A543 /* MGChatViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGChatViewController.h; sourceTree = "<group>"; };
+		64CD461C860842CCBC02108B /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		65D49A05E7E0AE88653BA34C /* MGTDClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGTDClient.m; sourceTree = "<group>"; };
+		6C419CD1501E5C4BB2F624D3 /* MGPrefsWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGPrefsWindowController.h; sourceTree = "<group>"; };
+		6E4817EE7D8C7BE1DCE23F3D /* MGChatViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGChatViewController.m; sourceTree = "<group>"; };
+		770C5B730A8FBE3C009C5372 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7E868BF5AB02124D1435DBD9 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		7EF70C90C9E91CD93CED001B /* MGVideoNote.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGVideoNote.h; sourceTree = "<group>"; };
+		8509DD790DE7D4A444D69168 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		866CFB5BC1EB6469304E70ED /* MGPicker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGPicker.h; sourceTree = "<group>"; };
+		87CEA1D0E2863512DB5010DD /* MGTheme.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGTheme.m; sourceTree = "<group>"; };
+		8F05899A83DEAA9CAE62D05C /* gen_xcodeproj.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = gen_xcodeproj.py; sourceTree = "<group>"; };
+		9237B0C2F0086A46B98BB0C3 /* MaveGram.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MaveGram.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94DE6D8EC6D844311839E17B /* MGAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGAppDelegate.h; sourceTree = "<group>"; };
+		955D9D787FA522672C120976 /* MGProfile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGProfile.h; sourceTree = "<group>"; };
+		9941DBC595597B048AFE7BA3 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		99C1BD24502A9760E16F3F2E /* MGUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGUtil.h; sourceTree = "<group>"; };
+		9E2E647BE0EC86F26E1D2DB5 /* MGMedia.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGMedia.h; sourceTree = "<group>"; };
+		9E745776FAF49DB3C3629CDB /* MGPrefsWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGPrefsWindowController.m; sourceTree = "<group>"; };
+		A60E18D7D3E7E4305432438C /* MGTheme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGTheme.h; sourceTree = "<group>"; };
+		AF9C362CFA4D4C08278C5960 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		B080805DB85BA83351C6CF28 /* MGVideoNote.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGVideoNote.m; sourceTree = "<group>"; };
+		C5D78950FE678A66E9742378 /* MGMainWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGMainWindowController.m; sourceTree = "<group>"; };
+		C81390734ADE7AA9E44E3E1C /* MGStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGStore.m; sourceTree = "<group>"; };
+		CA22F37E388A616F79055DC7 /* MGMainWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGMainWindowController.h; sourceTree = "<group>"; };
+		CA2DA4B4811172AB7D9A4497 /* MGAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGAppDelegate.m; sourceTree = "<group>"; };
+		CDF9BCB8D1A5014447CE7B45 /* MGAuthWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGAuthWindowController.h; sourceTree = "<group>"; };
+		D3745C8D66EE63CF16474F57 /* MGImageCache.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGImageCache.m; sourceTree = "<group>"; };
+		DC4DC5B584C866C3CF680FE5 /* MGAuthWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGAuthWindowController.m; sourceTree = "<group>"; };
+		DE394B9C3E41D643DCA0572E /* MGProfile.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGProfile.m; sourceTree = "<group>"; };
+		E1128EAA85DF00322C4E49D6 /* MGPicker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGPicker.m; sourceTree = "<group>"; };
+		FB975DA1E259D71DCF057543 /* MGCells.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MGCells.m; sourceTree = "<group>"; };
+		FE5D96339F94C0D1C6E95EEB /* MGCells.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MGCells.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B56443CDE09E92E4957C72D /* Cocoa.framework in Frameworks */,
+				C822D1A1B60AB5F2537EAB17 /* ApplicationServices.framework in Frameworks */,
+				B1F3D4E85131FF121DEAF07D /* AVFoundation.framework in Frameworks */,
+				9DDF2431F1F371F88E5AD80C /* CoreMedia.framework in Frameworks */,
+				A547CD68EEC070BD338D96E9 /* QuartzCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9237B0C2F0086A46B98BB0C3 /* MaveGram.app */,
+			);
+			name = Products; sourceTree = "<group>";
+		};
+		420CFB359C2A33DC60BFB328 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				94DE6D8EC6D844311839E17B /* MGAppDelegate.h */,
+				CA2DA4B4811172AB7D9A4497 /* MGAppDelegate.m */,
+				CDF9BCB8D1A5014447CE7B45 /* MGAuthWindowController.h */,
+				DC4DC5B584C866C3CF680FE5 /* MGAuthWindowController.m */,
+				FE5D96339F94C0D1C6E95EEB /* MGCells.h */,
+				FB975DA1E259D71DCF057543 /* MGCells.m */,
+				5E806262BCE9BB4C3A42A543 /* MGChatViewController.h */,
+				6E4817EE7D8C7BE1DCE23F3D /* MGChatViewController.m */,
+				2C6E76C4C3D0BBAEC154E034 /* MGComposerViews.h */,
+				5D30DF5D3F5F025D4B54D3FF /* MGComposerViews.m */,
+				16E4B2C0B787149281178410 /* MGImageCache.h */,
+				D3745C8D66EE63CF16474F57 /* MGImageCache.m */,
+				CA22F37E388A616F79055DC7 /* MGMainWindowController.h */,
+				C5D78950FE678A66E9742378 /* MGMainWindowController.m */,
+				9E2E647BE0EC86F26E1D2DB5 /* MGMedia.h */,
+				387E398A1A54DDF8D03061CD /* MGMedia.m */,
+				250D4E293F1D752E2EA74B40 /* MGModels.h */,
+				491CA106214A83EFAFAABC51 /* MGModels.m */,
+				866CFB5BC1EB6469304E70ED /* MGPicker.h */,
+				E1128EAA85DF00322C4E49D6 /* MGPicker.m */,
+				6C419CD1501E5C4BB2F624D3 /* MGPrefsWindowController.h */,
+				9E745776FAF49DB3C3629CDB /* MGPrefsWindowController.m */,
+				955D9D787FA522672C120976 /* MGProfile.h */,
+				DE394B9C3E41D643DCA0572E /* MGProfile.m */,
+				55E5CDB3A324DA13CE36A1B5 /* MGStore.h */,
+				C81390734ADE7AA9E44E3E1C /* MGStore.m */,
+				50F3E922CC615D50317179BE /* MGTDClient.h */,
+				65D49A05E7E0AE88653BA34C /* MGTDClient.m */,
+				A60E18D7D3E7E4305432438C /* MGTheme.h */,
+				87CEA1D0E2863512DB5010DD /* MGTheme.m */,
+				99C1BD24502A9760E16F3F2E /* MGUtil.h */,
+				5B9335F0551E48E510B16537 /* MGUtil.m */,
+				7EF70C90C9E91CD93CED001B /* MGVideoNote.h */,
+				B080805DB85BA83351C6CF28 /* MGVideoNote.m */,
+				28DB7F9DA1F6C29C68C46CB3 /* main.m */,
+			);
+			path = Sources; sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE /* MaveGram */ = {
+			isa = PBXGroup;
+			children = (
+				420CFB359C2A33DC60BFB328 /* Sources */,
+				887A6F90336FF23D95C3914B /* Resources */,
+				85ABD5009F67F716AA06490E /* scripts */,
+				8509DD790DE7D4A444D69168 /* README.md */,
+				B687106895D06AA330DAFED5 /* Frameworks */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			name = MaveGram; sourceTree = "<group>";
+		};
+		85ABD5009F67F716AA06490E /* scripts */ = {
+			isa = PBXGroup;
+			children = (
+				48ADC27C24072974F566C6A9 /* build_tdlib.sh */,
+				15F3D94A8880C3BAF3B99913 /* bundle_dylibs.sh */,
+				8F05899A83DEAA9CAE62D05C /* gen_xcodeproj.py */,
+				4683B3DD1ABD0147C4659C6C /* make_icon.py */,
+			);
+			path = scripts; sourceTree = "<group>";
+		};
+		887A6F90336FF23D95C3914B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				770C5B730A8FBE3C009C5372 /* Info.plist */,
+				64CD461C860842CCBC02108B /* AppIcon.icns */,
+				1FC91A19811AD77DCA944748 /* LoginLogo.png */,
+				16F8776F468C33887B59902C /* LoginLogo@2x.png */,
+			);
+			path = Resources; sourceTree = "<group>";
+		};
+		B687106895D06AA330DAFED5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AF9C362CFA4D4C08278C5960 /* Cocoa.framework */,
+				29E13603879DC21311FDB787 /* ApplicationServices.framework */,
+				9941DBC595597B048AFE7BA3 /* AVFoundation.framework */,
+				02937F65F3A56FFBCED93159 /* CoreMedia.framework */,
+				7E868BF5AB02124D1435DBD9 /* QuartzCore.framework */,
+			);
+			name = Frameworks; sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E3435DDA2687639586BF0B70 /* MaveGram */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D3CD685691D4003FD69DBC2 /* Build configuration list for PBXNativeTarget "MaveGram" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+				77137A5B35A8838E5378DA65 /* Embed TDLib */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MaveGram;
+			productName = MaveGram;
+			productReference = 9237B0C2F0086A46B98BB0C3 /* MaveGram.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0510;
+			};
+			buildConfigurationList = 7C58EB60E8206789E14CE8D3 /* Build configuration list for PBXProject "MaveGram" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* MaveGram */,
+				32BE9796117E463A90C01229 /* TDLib */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D28DD456AD806A4E4BD919AF /* AppIcon.icns in Resources */,
+				4A6C1E74BB125826C2728C23 /* LoginLogo.png in Resources */,
+				C818F0BC5F51F7EDE3D2CFD7 /* LoginLogo@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		77137A5B35A8838E5378DA65 /* Embed TDLib */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Embed TDLib";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "TDJSON=\"${SRCROOT}/vendor/out/lib/libtdjson.dylib\"\nAPP=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}\"\nif [ -f \"$TDJSON\" ]; then\n    mkdir -p \"$APP/Contents/Frameworks\"\n    cp \"$TDJSON\" \"$APP/Contents/Frameworks/libtdjson.dylib\"\n    chmod u+w \"$APP/Contents/Frameworks/libtdjson.dylib\"\n    /bin/bash \"${SRCROOT}/scripts/bundle_dylibs.sh\" \"$APP\"\nelse\n    echo \"warning: vendor/out/lib/libtdjson.dylib not found - build the TDLib target (scripts/build_tdlib.sh) first\"\nfi\nfor LIB in libwebpdecoder libopus; do\n    if [ -f \"${SRCROOT}/vendor/out/lib/$LIB.dylib\" ]; then\n        mkdir -p \"$APP/Contents/Frameworks\"\n        cp \"${SRCROOT}/vendor/out/lib/$LIB.dylib\" \"$APP/Contents/Frameworks/$LIB.dylib\"\n    else\n        echo \"warning: vendor/out/lib/$LIB.dylib not found - run scripts/build_codecs.sh for stickers and voice messages\"\n    fi\ndone\n";
+			showEnvVarsInLog = 0;
+		};
+		E95ED45866D496E0D70E364B /* Build TDLib */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Build TDLib";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"${SRCROOT}\"\n/bin/bash scripts/build_tdlib.sh\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3395C6A6A64E90D03A8B60D /* MGAppDelegate.m in Sources */,
+				98A9A4AC6FDEFCD691F29364 /* MGAuthWindowController.m in Sources */,
+				AA4C0F6D7E775DCC829FF7AA /* MGCells.m in Sources */,
+				BC4FE05222B0811CDF636FC2 /* MGChatViewController.m in Sources */,
+				CF292CEF8C8A97D79E3CD486 /* MGComposerViews.m in Sources */,
+				9CAD591E630FE1BAD18D4F25 /* MGImageCache.m in Sources */,
+				CCBDBFF4180A80E009120499 /* MGMainWindowController.m in Sources */,
+				8077DCC154DCF69F6E2B86F6 /* MGMedia.m in Sources */,
+				5BF67695F97FAA7348AF516D /* MGModels.m in Sources */,
+				9B6BC247A641B4137C41A64C /* MGPicker.m in Sources */,
+				E861211F73400578079441FD /* MGPrefsWindowController.m in Sources */,
+				846286EDBBD61603FD42E34B /* MGProfile.m in Sources */,
+				5D376031809387064C74E080 /* MGStore.m in Sources */,
+				91DBB2F1227A512E5D0B6226 /* MGTDClient.m in Sources */,
+				B9CFEA1EAD06D78834DB47DC /* MGTheme.m in Sources */,
+				E86C4F598BB64A3F6C3486A5 /* MGUtil.m in Sources */,
+				00BF9FAB037C43D0C660CFDD /* MGVideoNote.m in Sources */,
+				8F9C9237EA63FA4CE2E4C93F /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0C2234AA3F8D0026B229A866 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = TDLib;
+			};
+			name = Release;
+		};
+		37CDDD61FED8A39EEA88C0F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = x86_64;
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.8;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		71DE55396DDD833B6988E274 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = TDLib;
+			};
+			name = Debug;
+		};
+		91B8F6FB95707A0AB87A87F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = ("MG_DEFAULT_API_ID=$(MG_API_ID)", "MG_DEFAULT_API_HASH=\\\"$(MG_API_HASH)\\\"", "$(inherited)");
+				INFOPLIST_FILE = Resources/Info.plist;
+				MG_API_HASH = "";
+				MG_API_ID = 0;
+				PRODUCT_NAME = MaveGram;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		BB071F776B40F4837F61A6A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = ("MG_DEFAULT_API_ID=$(MG_API_ID)", "MG_DEFAULT_API_HASH=\\\"$(MG_API_HASH)\\\"", "$(inherited)");
+				INFOPLIST_FILE = Resources/Info.plist;
+				MG_API_HASH = "";
+				MG_API_ID = 0;
+				PRODUCT_NAME = MaveGram;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		DCFB30EAE59D6917CE906371 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = x86_64;
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.8;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7C58EB60E8206789E14CE8D3 /* Build configuration list for PBXProject "MaveGram" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DCFB30EAE59D6917CE906371 /* Debug */,
+				37CDDD61FED8A39EEA88C0F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D3CD685691D4003FD69DBC2 /* Build configuration list for PBXNativeTarget "MaveGram" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91B8F6FB95707A0AB87A87F1 /* Debug */,
+				BB071F776B40F4837F61A6A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE702721F94A91A1BD699068 /* Build configuration list for PBXAggregateTarget "TDLib" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71DE55396DDD833B6988E274 /* Debug */,
+				0C2234AA3F8D0026B229A866 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
